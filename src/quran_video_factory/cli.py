@@ -8,7 +8,8 @@ import platform
 import shutil
 import sys
 
-from quran_video_factory.render import render_synthetic_demo\nfrom quran_video_factory.media_inspector import inspect_video
+from quran_video_factory.media_inspector import inspect_video
+from quran_video_factory.render import render_synthetic_demo
 
 
 def build_status() -> dict[str, object]:
@@ -33,7 +34,13 @@ def main() -> int:
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("status", help="Show a safe runtime status summary.")
 
-    inspect_parser = subparsers.add_parser(\n        "inspect-video",\n        help="Inspect a local video file (technical checks only; no rights approval).",\n    )\n    inspect_parser.add_argument("input", help="Path to a local video file.")\n\n    demo_parser = subparsers.add_parser(
+    inspect_parser = subparsers.add_parser(
+        "inspect-video",
+        help="Inspect a local video file (technical checks only; no rights approval).",
+    )
+    inspect_parser.add_argument("input", help="Path to a local video file.")
+
+    demo_parser = subparsers.add_parser(
         "render-demo",
         help="Render a synthetic vertical test video without Quran media.",
     )
@@ -46,7 +53,17 @@ def main() -> int:
     if args.command == "status":
         print(json.dumps(build_status(), ensure_ascii=False, indent=2))
         return 0
-    if args.command == "inspect-video":\n        try:\n            print(json.dumps(inspect_video(args.input), ensure_ascii=False, indent=2))\n            return 0\n        except Exception as exc:\n            print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False), file=sys.stderr)\n            return 1\n    if args.command == "render-demo":
+    if args.command == "inspect-video":
+        try:
+            print(json.dumps(inspect_video(args.input), ensure_ascii=False, indent=2))
+            return 0
+        except Exception as exc:
+            print(
+                json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False),
+                file=sys.stderr,
+            )
+            return 1
+    if args.command == "render-demo":
         output = render_synthetic_demo(
             args.output,
             duration=args.duration,
