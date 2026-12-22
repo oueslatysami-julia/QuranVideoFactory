@@ -155,3 +155,10 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Telegram approval interaction and audit trail
 - Platform publishing method and account eligibility
 - Video quality thresholds and automated test suite
+
+
+## Local cinematic footage compositor milestone
+- Added `src/quran_video_factory/cinematic.py` to compose explicitly supplied local video files into a vertical MP4 using FFmpeg.
+- The compositor validates that every planned scene has a matching, non-empty local asset; scales/crops footage to fill the output; applies real FFmpeg fade/dissolve overlaps and hard cuts; and encodes H.264.
+- Added `tests/test_cinematic.py`, including an integration test that generates two tiny local test clips and composes them. CI must confirm this test.
+- Important limits: this is a local-footage compositor, not a media library or downloader. No footage is bundled, no rights are presumed, no Quran audio/text is inserted, and no remote hosting is required. A curated, licensed asset catalogue and review workflow remain separate milestones.
