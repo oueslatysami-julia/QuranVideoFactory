@@ -54,6 +54,7 @@ Research and document:
 4. Quran text sources and recitation audio licensing, especially for Yasser Al-Dosari recordings.
 5. Legal reuse conditions for background footage, images, fonts, and music-free production assets.
 6. Technical options for rendering, Arabic typography, audio alignment, storage, scheduling, and Telegram review.
+7. Hosting, compute capacity, object storage, backups, retention, and monthly operating cost.
 
 Treat observed correlations as hypotheses, not guaranteed growth formulas. Cite sources and record uncertainty.
 
@@ -107,21 +108,26 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 
 - Repository: public GitHub repository `oueslatysami-julia/QuranVideoFactory`.
 - Default branch: `main`.
-- This document records the initial project brief only.
+- Initial product, social metadata, technical architecture, and hosting/storage cost research documents have been created.
 - No production implementation is approved by this document.
-- Next milestone: complete evidence-based product, media-rights, platform, and technical research; then write a reviewed architecture and phased implementation plan.
+- Next milestone: review the architecture and cost assumptions, then run a controlled render feasibility benchmark using rights-cleared sample media.
 
 ## 10. Social metadata
 
 Captions, hashtags, platform-specific descriptions, cover text, accessibility text, and required credits are core production outputs for every video. They must be generated from verified passage and media records, validated, included in Telegram review, approved alongside the exact render, and measured after publication. See `docs/SOCIAL_METADATA_STRATEGY.md`.
 
-## 11. Open decisions
+## 11. Hosting, storage and cost research
+
+See `docs/HOSTING_STORAGE_COST_RESEARCH.md` for workload assumptions, compute options, object-storage pricing, Telegram's review-upload limit, budget scenarios, backup/retention requirements, and the benchmark required before selecting a provider.
+
+## 12. Open decisions
 
 - Exact Quran text source and verification method
 - Exact recitation source, file format, and licensing
 - Asset providers and license-tracking process
-- Rendering stack and hosting/runtime requirements
-- Storage and retention policy
+- Rendering stack and Arabic font/rendering decision
+- Final deployment host, region, and budget
+- Storage provider and retention policy
 - Telegram approval interaction and audit trail
 - Platform publishing method and account eligibility
 - Video quality thresholds and automated test suite
