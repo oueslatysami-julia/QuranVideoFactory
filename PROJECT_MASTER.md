@@ -162,3 +162,11 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - The compositor validates that every planned scene has a matching, non-empty local asset; scales/crops footage to fill the output; applies real FFmpeg fade/dissolve overlaps and hard cuts; and encodes H.264.
 - Added `tests/test_cinematic.py`, including an integration test that generates two tiny local test clips and composes them. CI must confirm this test.
 - Important limits: this is a local-footage compositor, not a media library or downloader. No footage is bundled, no rights are presumed, no Quran audio/text is inserted, and no remote hosting is required. A curated, licensed asset catalogue and review workflow remain separate milestones.
+
+
+## Rights-aware visual asset catalogue milestone
+- Added `src/quran_video_factory/asset_registry.py` with immutable records for local image/video assets, source and licence references, attribution requirements, platform scope, commercial-use declaration, zero-cost validation, and explicit pending/approved/rejected review state.
+- An asset is usable for a platform only when it is explicitly approved, zero-cost, and that platform is listed in its allowed scope.
+- Approval requires a recorded licence name and URL, evidence reference, reviewer, review date, and at least one allowed platform. Attribution-required assets must include attribution text.
+- Added `tests/test_asset_registry.py` for pending-state blocking, platform restrictions, missing evidence, attribution, duplicate platforms, and zero-budget enforcement.
+- This catalogue does not itself verify a licence or grant rights. Human review of the actual source terms remains mandatory; no media has been bundled or approved by this code.
