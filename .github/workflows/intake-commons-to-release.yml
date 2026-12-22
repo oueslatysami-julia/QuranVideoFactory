@@ -45,6 +45,8 @@ jobs:
             -of json "intake/$ASSET_ID.webm" > "intake/$ASSET_ID-technical.json"
           duration=$(jq -r '.format.duration' "intake/$ASSET_ID-technical.json")
           test -n "$duration" && test "$duration" != "null"
+          # Decode the entire source; metadata parsing alone cannot detect truncated/corrupt media.
+          ffmpeg -hide_banner -v error -xerror -i "intake/$ASSET_ID.webm" -f null -
           mkdir -p intake/frames
           for point in 5 15 25 35; do
             ffmpeg -hide_banner -loglevel error -ss "$point" -i "intake/$ASSET_ID.webm" \
@@ -59,6 +61,17 @@ jobs:
             --argjson technical "$(cat "intake/$ASSET_ID-technical.json")" \
             '{asset_id:$id,source_page:$source,licence_reported:"CC0 1.0",status:$status,technical:$technical}' \
             > "intake/$ASSET_ID-review-record.json"
+
+      - name: Preserve preview temporarily for visual inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: qvf-background-review-candidate-036
+          path: |
+            intake/${{ env.ASSET_ID }}-contact-sheet.jpg
+            intake/${{ env.ASSET_ID }}-technical.json
+            intake/${{ env.ASSET_ID }}-review-record.json
+            intake/SHA256SUMS
+          retention-days: 1
 
       - name: Create or reuse private draft release
         run: |
