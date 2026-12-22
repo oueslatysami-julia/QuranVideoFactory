@@ -108,9 +108,9 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 
 - Repository: public GitHub repository `oueslatysami-julia/QuranVideoFactory`.
 - Default branch: `main`.
-- Initial product, social metadata, technical architecture, and hosting/storage cost research documents have been created.
+- Initial product, social metadata, technical architecture, hosting/storage cost, and Arabic Quran typography research documents have been created.
 - No production implementation is approved by this document.
-- Next milestone: review the architecture and cost assumptions, then run a controlled render feasibility benchmark using rights-cleared sample media.
+- Next milestone: review the architecture and research decisions, then run a controlled render feasibility benchmark using rights-cleared sample media.
 
 ## 10. Social metadata
 
@@ -120,7 +120,11 @@ Captions, hashtags, platform-specific descriptions, cover text, accessibility te
 
 See `docs/HOSTING_STORAGE_COST_RESEARCH.md` for workload assumptions, compute options, object-storage pricing, Telegram's review-upload limit, budget scenarios, backup/retention requirements, and the benchmark required before selecting a provider.
 
-## 12. Open decisions
+## 12. Quran typography and fonts
+
+See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Quranic ayat is KFGQPC Uthmanic Script — Hafs v3.0, subject to confirming the recording's riwayah, reviewing the official font license, and passing the Arabic rendering tests. Amiri Quran is retained as the main fallback candidate.
+
+## 13. Open decisions
 
 - Exact Quran text source and verification method
 - Exact recitation source, file format, and licensing
