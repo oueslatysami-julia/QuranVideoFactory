@@ -30,11 +30,14 @@ def render_scene_plan(
     fps: int = 30,
     crf: int = 20,
     preset: str = "medium",
+    darkness: float = 0.16,
 ) -> Path:
     """Render supplied local footage into one vertical MP4.
 
     Scene asset IDs are mandatory. Inputs are scaled/cropped to fill the
-    requested canvas. Fade/dissolve transitions overlap; cuts concatenate.
+    requested canvas, then receive restrained brightness, contrast, saturation,
+    and vignette grading. ``darkness`` is a brightness reduction from 0.0 to 0.5.
+    Fade/dissolve transitions overlap; cuts concatenate.
     """
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
@@ -47,6 +50,8 @@ def render_scene_plan(
         raise ValueError("crf must be between 0 and 51.")
     if preset not in {"ultrafast", "superfast", "veryfast", "faster", "fast", "medium", "slow", "slower", "veryslow"}:
         raise ValueError("Unsupported x264 preset.")
+    if not 0.0 <= darkness <= 0.5:
+        raise ValueError("darkness must be between 0.0 and 0.5.")
 
     inputs: list[Path] = []
     for scene in plan.scenes:
@@ -74,7 +79,9 @@ def render_scene_plan(
             f"[{i}:v]trim=duration={scene.duration_seconds:.6f},"
             "setpts=PTS-STARTPTS,"
             f"scale={width}:{height}:force_original_aspect_ratio=increase,"
-            f"crop={width}:{height},fps={fps},setsar=1,format=yuv420p[v{i}]"
+            f"crop={width}:{height},fps={fps},setsar=1,"
+            f"eq=brightness={-darkness:.4f}:contrast=1.06:saturation=0.94,"
+            "vignette=PI/5,format=yuv420p[v{i}]"
         )
 
     current = "v0"
