@@ -9,6 +9,7 @@ import shutil
 import sys
 
 from quran_video_factory.background_catalogue import load_background_catalogue
+from quran_video_factory.background_intake import register_pending_background
 from quran_video_factory.media_inspector import inspect_video
 from quran_video_factory.render import render_synthetic_demo
 
@@ -44,6 +45,23 @@ def main() -> int:
         help="Path to the background catalogue JSON.",
     )
 
+    add_background_parser = subparsers.add_parser(
+        "backgrounds-add",
+        help="Register one local background as pending rights review.",
+    )
+    add_background_parser.add_argument("input", help="Path to the local image or video.")
+    add_background_parser.add_argument("--asset-id", required=True)
+    add_background_parser.add_argument("--kind", choices=["image", "video"], required=True)
+    add_background_parser.add_argument("--category", choices=["mosque", "nature", "landscape", "sky", "architecture", "abstract", "mountains", "water", "desert"], required=True)
+    add_background_parser.add_argument("--origin-type", choices=["stock_footage", "stock_image", "ai_generated", "original_capture", "public_domain"], required=True)
+    add_background_parser.add_argument("--source-name", required=True)
+    add_background_parser.add_argument("--source-reference", required=True)
+    add_background_parser.add_argument("--catalogue", default="assets/backgrounds/catalogue.json")
+    add_background_parser.add_argument("--generation-tool")
+    add_background_parser.add_argument("--generation-model")
+    add_background_parser.add_argument("--prompt-reference")
+    add_background_parser.add_argument("--generated-on")
+
     inspect_parser = subparsers.add_parser(
         "inspect-video",
         help="Inspect a local video file (technical checks only; no rights approval).",
@@ -76,6 +94,40 @@ def main() -> int:
                 "note": "Integrity validation only; licence claims are not independently verified.",
             }
             print(json.dumps(summary, ensure_ascii=False, indent=2))
+            return 0
+        except Exception as exc:
+            print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+    if args.command == "backgrounds-add":
+        try:
+            generation = None
+            generation_values = (
+                args.generation_tool, args.generation_model,
+                args.prompt_reference, args.generated_on,
+            )
+            if any(generation_values):
+                generation = {
+                    "tool": args.generation_tool or "",
+                    "model": args.generation_model or "",
+                    "prompt_reference": args.prompt_reference or "",
+                    "generated_on": args.generated_on or "",
+                }
+            entry = register_pending_background(
+                args.input, args.catalogue,
+                asset_id=args.asset_id, kind=args.kind,
+                category=args.category, origin_type=args.origin_type,
+                source_name=args.source_name,
+                source_reference=args.source_reference,
+                generation_details=generation,
+            )
+            print(json.dumps({
+                "status": "success",
+                "asset_id": entry["asset_id"],
+                "rights_status": "pending",
+                "sha256": entry["sha256"],
+                "catalogue": args.catalogue,
+                "note": "Registered only; not approved for production use.",
+            }, ensure_ascii=False, indent=2))
             return 0
         except Exception as exc:
             print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False), file=sys.stderr)
