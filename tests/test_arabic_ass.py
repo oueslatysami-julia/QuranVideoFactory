@@ -18,7 +18,7 @@ def test_ass_document_preserves_arabic_text_and_timing():
 
 
 def test_ass_text_escapes_control_characters_and_maps_newlines():
-    assert escape_ass_text(r"{\an8}سطر 1\nسطر 2") == r"\{\\an8\}سطر 1\\Nسطر 2"
+    assert escape_ass_text("{\\an8}سطر 1\nسطر 2") == r"\{\\an8\}سطر 1\Nسطر 2"
 
 
 @pytest.mark.parametrize(
