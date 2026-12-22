@@ -119,9 +119,12 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 - Default branch: `main`.
 - Initial product, social metadata, technical architecture, hosting/storage, and Arabic Quran typography research documents have been created.
 - Mandatory operating budget: €0 / $0; all previous paid-hosting scenarios are research comparisons only and are not approved implementation dependencies.
-- Initial code foundation now exists: Python package metadata, a safe status CLI, one automated test, and a manually triggerable GitHub Actions quality-check workflow that installs FFmpeg. These files are scaffolding only; the video-rendering engine is not implemented yet.
-- The GitHub Actions workflow has been created but has not been run or verified in an actual Actions run.
-- Next milestone: implement and test the media/rendering pipeline in small modules, starting with synthetic test media and no real recitation until rights are cleared.
+- Initial FFmpeg synthetic-render module is implemented. It creates a short vertical MP4 from generated colour and geometric shapes only; it does not use Quran text, recitation, stock footage, or network assets.
+- CLI now exposes `qvf render-demo` with output, duration, width, and height options.
+- Automated tests cover invalid inputs and a real FFmpeg render when FFmpeg is available.
+- GitHub Actions now installs FFmpeg, runs pytest, renders a synthetic demo, validates it with ffprobe, and uploads a one-day temporary artifact.
+- The workflow run triggered by the latest push is currently pending; no passing result is claimed yet.
+- Next milestone: inspect the workflow result, fix any failures, then add Arabic text rendering tests and a controlled scene-composition layer. Real recitation remains excluded until rights are cleared.
 
 ## 10. Social metadata
 
