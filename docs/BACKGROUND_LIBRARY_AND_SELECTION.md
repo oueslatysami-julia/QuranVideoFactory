@@ -63,8 +63,13 @@ embed Quran verses or recitation into a background asset.
 ## Current limitations
 
 The repository still has an empty starter catalogue and no approved background
-files. This workflow does not itself generate or download assets. A record
-cannot become production-ready merely because its metadata passes validation:
+files. The GitHub Actions acquisition workflow can download one exact candidate
+from Wikimedia Commons, Pexels, or Pixabay, run FFprobe, calculate SHA-256,
+generate a four-frame contact sheet, and package review metadata. The test
+against the Commons waterfall completed successfully, including contact-sheet
+generation and artifact upload. The workflow artifact is temporary (7 days),
+not a permanent media library. A record cannot become production-ready merely
+because its metadata passes validation:
 licence claims and visual suitability still require human review. All work
 must remain within the project's €0 / $0 budget.
 
