@@ -8,6 +8,8 @@ import platform
 import shutil
 import sys
 
+from quran_video_factory.render import render_synthetic_demo
+
 
 def build_status() -> dict[str, object]:
     """Return a safe, non-sensitive summary of the local runtime."""
@@ -17,7 +19,7 @@ def build_status() -> dict[str, object]:
         "python": platform.python_version(),
         "platform": platform.system(),
         "ffmpeg_available": shutil.which("ffmpeg") is not None,
-        "production_rendering": "not_implemented",
+        "synthetic_demo_rendering": "available" if shutil.which("ffmpeg") else "ffmpeg_missing",
         "publishing": "disabled",
     }
 
@@ -25,19 +27,39 @@ def build_status() -> dict[str, object]:
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="qvf",
-        description="QuranVideoFactory environment and project checks.",
+        description="QuranVideoFactory rendering and project checks.",
     )
-    parser.add_argument(
-        "command",
-        choices=("status",),
-        help="Run a safe project status check.",
-    )
-    args = parser.parse_args()
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("status", help="Show a safe runtime status summary.")
 
+    demo_parser = subparsers.add_parser(
+        "render-demo",
+        help="Render a synthetic vertical test video without Quran media.",
+    )
+    demo_parser.add_argument("--output", default="artifacts/synthetic-demo.mp4")
+    demo_parser.add_argument("--duration", type=float, default=3.0)
+    demo_parser.add_argument("--width", type=int, default=360)
+    demo_parser.add_argument("--height", type=int, default=640)
+
+    args = parser.parse_args()
     if args.command == "status":
         print(json.dumps(build_status(), ensure_ascii=False, indent=2))
         return 0
-
+    if args.command == "render-demo":
+        output = render_synthetic_demo(
+            args.output,
+            duration=args.duration,
+            width=args.width,
+            height=args.height,
+        )
+        print(json.dumps({
+            "status": "success",
+            "output": str(output),
+            "bytes": output.stat().st_size,
+            "synthetic_only": True,
+            "publishing": "disabled",
+        }, ensure_ascii=False, indent=2))
+        return 0
     return 2
 
 
