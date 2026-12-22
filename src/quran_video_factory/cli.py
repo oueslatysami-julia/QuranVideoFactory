@@ -20,6 +20,7 @@ def build_status() -> dict[str, object]:
         "platform": platform.system(),
         "ffmpeg_available": shutil.which("ffmpeg") is not None,
         "synthetic_demo_rendering": "available" if shutil.which("ffmpeg") else "ffmpeg_missing",
+        "production_rendering": "not_implemented",
         "publishing": "disabled",
     }
 
