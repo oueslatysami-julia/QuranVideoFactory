@@ -93,6 +93,7 @@ jobs:
       - name: Verify media, extract technical metadata and hash
         env:
           CANDIDATE_ID: ${{ inputs.candidate_id }}
+          SOURCE_URL: ${{ inputs.source_url }}
         run: |
           set -euo pipefail
           shopt -s nullglob
