@@ -48,6 +48,38 @@ Required before approval: download via the provider's normal interface, inspect 
 ## Excluded from preferred shortlist
 - https://pixabay.com/videos/mosque-islam-architecture-minaret-281362/ — although page reports free use and 1440 × 2560 at 29 FPS, the creator profile is Mosque_Ai and the page labels it AI generated. Excluded from preferred real-footage pool.
 
+
+## Candidate 06 — Mosque silhouette beneath a dramatic sky (Pexels)
+- Page: https://www.pexels.com/video/serene-mosque-silhouette-in-breathtaking-sky-35772129/
+- Creator shown: Reyhan
+- Page-reported licence: Free
+- Page-reported technical data: 2160 × 3840, 9:16, 11 seconds, 60 FPS.
+- Editorial role: vertical mosque silhouette; possible reflective or contemplative passage scene.
+- Review: candidate only. Inspect complete footage for visual tone, composition, and suitability; confirm item page and licence evidence at download time.
+
+## Candidate 07 — Mosque silhouette at sunset (Pixabay)
+- Page: https://pixabay.com/videos/sunset-mosque-minaret-dome-200421/
+- Creator shown: Mohamed_hassan
+- Page-reported licence: Free for use under Pixabay Content License.
+- Page-reported technical data: MP4, 1920 × 1080, 30 FPS.
+- Editorial role: mosque/minaret sunset scene; horizontal source requiring a deliberate 9:16 crop.
+- Review: candidate only. Confirm exact duration, inspect the complete clip, and assess crop quality before use.
+
+## Candidate 08 — Aerial view of a mosque at sunset (Pixabay)
+- Page: https://pixabay.com/videos/mosque-islam-religion-worship-130073/
+- Creator shown: samirsmier
+- Page-reported licence: Free for use under Pixabay Content License.
+- Page-reported technical data: MP4, 3840 × 2160, 29 FPS.
+- Editorial role: aerial mosque scene; horizontal source requiring vertical crop and careful composition review.
+- Review: candidate only. Inspect full clip and verify all rights and exact technical properties after download.
+
+## Licence references checked during this research
+- Pexels licence: https://www.pexels.com/legal-pages/license/
+- Pexels terms: https://www.pexels.com/terms-of-service/
+- Pixabay licence summary: https://pixabay.com/service/license-summary/
+- Pixabay terms: https://pixabay.com/service/terms/
+- These provider licences generally permit free use and modification, including commercial use subject to their restrictions. They do not automatically clear third-party rights in people, trademarks, artwork, property, or other protected material. Review the full current terms and exact asset before approval.
+
 ## Approval checklist for every candidate
 - [ ] Exact item page and current licence terms saved as evidence.
 - [ ] Full-resolution original downloaded through provider's normal interface.
