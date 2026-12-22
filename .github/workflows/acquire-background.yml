@@ -105,6 +105,32 @@ jobs:
           test -s "$media"
           ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate -of json "$media" > acquired/technical-metadata.json
           sha256sum "$media" > acquired/SHA256SUMS
+
+          # Create a four-frame contact sheet spanning the complete clip.
+          duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$media")"
+          fps="$(python -c 'import sys; d=float(sys.argv[1]); print(4/max(d, 0.25))' "$duration")"
+          ffmpeg -hide_banner -loglevel error -y -i "$media" \
+            -vf "fps=\${fps},scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,tile=2x2" \
+            -frames:v 1 acquired/contact-sheet.jpg
+          test -s acquired/contact-sheet.jpg
+
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          metadata = {
+              "candidate_id": os.environ["CANDIDATE_ID"],
+              "source_url": os.environ["SOURCE_URL"],
+              "acquired_at_utc": datetime.now(timezone.utc).isoformat(),
+              "review_status": "pending",
+              "automatically_approved": False,
+              "visual_review_required": True,
+              "rights_review_required": True,
+              "contact_sheet": "contact-sheet.jpg",
+          }
+          with open("acquired/acquisition-metadata.json", "w", encoding="utf-8") as f:
+              json.dump(metadata, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
           printf '%s\n' "Downloaded file is pending human review. This workflow does not approve rights or editorial suitability." > acquired/REVIEW-REQUIRED.txt
           cat acquired/technical-metadata.json
           cat acquired/SHA256SUMS
