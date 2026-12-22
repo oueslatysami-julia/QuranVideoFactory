@@ -1,0 +1,84 @@
+name: Intake Wikimedia background into private draft release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/intake-commons-to-release.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qvf-background-release-intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_TAG: qvf-background-inbox
+      ASSET_ID: candidate-036-nopah-desert
+      SOURCE_URL: https://upload.wikimedia.org/wikipedia/commons/c/c5/Nopah_Range_%26_Mojave_Desert.webm
+      SOURCE_PAGE: https://commons.wikimedia.org/wiki/File:Nopah_Range_%26_Mojave_Desert.webm
+    steps:
+      - name: Install media inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg jq
+
+      - name: Download original Commons file
+        run: |
+          set -euo pipefail
+          mkdir -p intake
+          curl --fail --location --retry 4 --retry-all-errors \
+            "$SOURCE_URL" -o "intake/$ASSET_ID.webm"
+          test -s "intake/$ASSET_ID.webm"
+
+      - name: Inspect media and create review contact sheet
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate \
+            -of json "intake/$ASSET_ID.webm" > "intake/$ASSET_ID-technical.json"
+          duration=$(jq -r '.format.duration' "intake/$ASSET_ID-technical.json")
+          test -n "$duration" && test "$duration" != "null"
+          mkdir -p intake/frames
+          for point in 5 15 25 35; do
+            ffmpeg -hide_banner -loglevel error -ss "$point" -i "intake/$ASSET_ID.webm" \
+              -frames:v 1 -vf "scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2" \
+              "intake/frames/frame-$point.jpg"
+          done
+          ffmpeg -hide_banner -loglevel error -pattern_type glob -i 'intake/frames/*.jpg' \
+            -filter_complex "tile=2x2" -frames:v 1 "intake/$ASSET_ID-contact-sheet.jpg"
+          sha256sum "intake/$ASSET_ID.webm" > "intake/SHA256SUMS"
+          jq -n --arg id "$ASSET_ID" --arg source "$SOURCE_PAGE" \
+            --arg licence "CC0 1.0" --arg status "PENDING_REVIEW_NOT_APPROVED" \
+            --argjson technical "$(cat "intake/$ASSET_ID-technical.json")" \
+            '{asset_id:$id,source_page:$source,licence_reported:"CC0 1.0",status:$status,technical:$technical}' \
+            > "intake/$ASSET_ID-review-record.json"
+
+      - name: Create or reuse private draft release
+        run: |
+          set -euo pipefail
+          if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --draft \
+              --title "QuranVideoFactory Background Inbox — Pending Review" \
+              --notes "Quarantine storage for background candidates. Assets in this draft release are not approved for production. Review full playback, crop, source history, licence evidence, and third-party rights before publication or catalogue approval."
+          fi
+
+      - name: Upload original and review evidence to draft release
+        run: |
+          set -euo pipefail
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            "intake/$ASSET_ID.webm" \
+            "intake/$ASSET_ID-contact-sheet.jpg" \
+            "intake/$ASSET_ID-technical.json" \
+            "intake/$ASSET_ID-review-record.json" \
+            "intake/SHA256SUMS"
+
+      - name: Confirm draft release assets
+        run: gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets,url
