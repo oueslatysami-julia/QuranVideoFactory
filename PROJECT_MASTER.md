@@ -259,3 +259,12 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Added the two-track cinematic background intake workflow to `docs/BACKGROUND_LIBRARY_AND_SELECTION.md`.
 - The catalogue remains empty and no new media has been acquired or approved. Real footage and generated artwork remain separate asset classes; both must pass file integrity, zero-cost, rights review, platform scope, and human visual approval.
 - CI status: pending verification for this commit series.
+
+
+## Background intake hardening milestone — 2026-12-23
+- Hardened `src/quran_video_factory/background_catalogue.py`: strict category/kind/origin types, finite non-negative cost validation, explicit boolean commercial-use validation, strict SHA-256 format checks, and chunked file hashing.
+- Added `src/quran_video_factory/background_intake.py` and the `qvf backgrounds-add` CLI command. It registers one existing local image/video file at a time, calculates SHA-256, records provenance, and appends a zero-cost `pending` record with no approved platforms. It does not download, approve, or modify media.
+- Added intake and malformed-catalogue regression tests in `tests/test_background_intake.py` and `tests/test_background_catalogue.py`.
+- Documented command usage in `docs/BACKGROUND_LIBRARY_AND_SELECTION.md`.
+- GitHub Actions run [51195522090](https://github.com/oueslatysami-julia/QuranVideoFactory/actions/runs/51195522090) completed successfully on code commit `0eea1ac598050954aaeb476d403077b5ea0248f9`: all Python tests, synthetic FFmpeg render, ffprobe validation, and temporary artifact upload passed.
+- No actual background media has been downloaded or added to the catalogue; it remains empty until individual source files are acquired and rights-reviewed. The intake command is now ready for those files.
