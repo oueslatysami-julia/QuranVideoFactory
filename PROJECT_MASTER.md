@@ -123,8 +123,10 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 - CLI now exposes `qvf render-demo` with output, duration, width, and height options.
 - Automated tests cover invalid inputs and a real FFmpeg render when FFmpeg is available.
 - GitHub Actions now installs FFmpeg, runs pytest, renders a synthetic demo, validates it with ffprobe, and uploads a one-day temporary artifact.
-- The workflow run triggered by the latest push is currently pending; no passing result is claimed yet.
-- Next milestone: inspect the workflow result, fix any failures, then add Arabic text rendering tests and a controlled scene-composition layer. Real recitation remains excluded until rights are cleared.
+- GitHub Actions run `51187510555` completed successfully: pytest passed, the synthetic FFmpeg demo rendered, ffprobe validation passed, and the temporary artifact upload passed.
+- A validated editorial scene-plan model is now implemented in `src/quran_video_factory/scenes.py`. It supports ordered scene categories, variable per-scene durations, transitions, optional asset references, and validation for empty plans, duplicate IDs, and invalid durations.
+- Scene planning is currently a data/validation layer only; it does not yet compose real footage or render cinematic transitions. No Quran text, recitation, or third-party media has been introduced.
+- Next milestone: run CI against the new scene-plan tests, then design and test Arabic text layout/rendering. Real recitation remains excluded until rights are cleared.
 
 ## 10. Social metadata
 
