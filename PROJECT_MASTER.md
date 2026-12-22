@@ -289,3 +289,11 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Fixed shell variable expansion in the production acquisition workflow's contact-sheet command.
 - Added additional Commons research candidates 28–34 covering vertical sea, waterfalls, and Mansourah Mosque interior. Candidates with CC BY-SA 4.0 are explicitly flagged for ShareAlike compatibility review and remain research-only.
 - Current limitation: GitHub Actions artifacts expire; no permanent free binary media store is yet integrated, and assets/backgrounds/catalogue.json remains empty.
+
+
+## 2026-12-23 — Expanded Commons background research
+
+- Latest quality-check run for the previous master milestone: run 51198773202, commit ef46faa66e23edaf27e91792696d60b40ce4fba3 — completed successfully. Python tests, synthetic vertical FFmpeg render, ffprobe validation, and temporary artifact upload all passed.
+- Expanded `docs/CANDIDATE_FOOTAGE_SHORTLIST.md` with three individually researched Wikimedia Commons candidates: Mma Legage waterfall (CC0, 640×360; low-resolution concern), Nopah Range/Mojave desert (CC0, 1920×1080; horizontal crop), and Second Glow cloud time-lapse (CC BY 2.0, 3840×2160; creator attribution required and helicopters appear at the beginning).
+- These are research-only candidates. No new media was downloaded, hash-verified, fully watched, or approved. The permanent background catalogue remains empty until actual files are acquired and reviewed.
+- The new shortlist commit is 5d9702bd0b7e5eeaf0a0e343e0c4addeabae601b. A new quality run is expected from this documentation-only commit; verify it before claiming its status.
