@@ -46,7 +46,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends ffmpeg
-          python -m pip install --upgrade yt-dlp
+          python -m pip install --upgrade "yt-dlp[default,curl-cffi]"
 
       - name: Download from the provider page
         env:
@@ -57,6 +57,7 @@ jobs:
           yt-dlp --no-playlist --no-warnings --restrict-filenames \
             --output "acquired/candidate-${CANDIDATE_ID}.%(ext)s" \
             --format "bv*+ba/b" --merge-output-format mp4 \
+            --extractor-args "generic:impersonate" \
             --write-info-json "$SOURCE_URL"
 
       - name: Verify media, extract technical metadata and hash
