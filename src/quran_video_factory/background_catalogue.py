@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
+import re
 from datetime import date
 from pathlib import Path
 
@@ -60,16 +62,16 @@ def load_background_catalogue(
         seen.add(asset_id)
 
         category = entry["category"]
-        if category not in {
+        if not isinstance(category, str) or category not in {
             "mosque", "nature", "landscape", "sky", "architecture",
             "abstract", "mountains", "water", "desert",
         }:
             raise BackgroundCatalogueError(f"{prefix}.category is unsupported.")
         kind = entry["kind"]
-        if kind not in {"image", "video"}:
+        if not isinstance(kind, str) or kind not in {"image", "video"}:
             raise BackgroundCatalogueError(f"{prefix}.kind is unsupported.")
         origin_type = entry["origin_type"]
-        if origin_type not in {
+        if not isinstance(origin_type, str) or origin_type not in {
             "stock_footage", "stock_image", "ai_generated",
             "original_capture", "public_domain",
         }:
@@ -124,22 +126,28 @@ def load_background_catalogue(
             raise BackgroundCatalogueError(f"{prefix} local file is missing or empty: {media_path}")
 
         expected_hash = entry["sha256"]
-        if not isinstance(expected_hash, str) or len(expected_hash) != 64:
+        if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_hash):
             raise BackgroundCatalogueError(f"{prefix}.sha256 must contain 64 hexadecimal characters.")
         if verify_hashes:
-            try:
-                int(expected_hash, 16)
-            except ValueError as exc:
-                raise BackgroundCatalogueError(f"{prefix}.sha256 is not hexadecimal.") from exc
             if not media_path.is_file():
                 raise BackgroundCatalogueError(f"{prefix} cannot verify hash; local file is missing.")
-            digest = hashlib.sha256(media_path.read_bytes()).hexdigest()
-            if digest.lower() != expected_hash.lower():
+            digest_builder = hashlib.sha256()
+            with media_path.open("rb") as media_file:
+                for chunk in iter(lambda: media_file.read(1024 * 1024), b""):
+                    digest_builder.update(chunk)
+            if digest_builder.hexdigest() != expected_hash.lower():
                 raise BackgroundCatalogueError(f"{prefix} SHA-256 mismatch for {asset_id}.")
 
         platforms = entry["allowed_platforms"]
         if not isinstance(platforms, list) or any(not isinstance(x, str) for x in platforms):
             raise BackgroundCatalogueError(f"{prefix}.allowed_platforms must be a string list.")
+        cost = entry["cost_usd"]
+        if isinstance(cost, bool) or not isinstance(cost, (int, float)) or not math.isfinite(cost) or cost < 0:
+            raise BackgroundCatalogueError(f"{prefix}.cost_usd must be a finite non-negative number.")
+        if "commercial_use_allowed" in entry and not isinstance(entry["commercial_use_allowed"], bool):
+            raise BackgroundCatalogueError(f"{prefix}.commercial_use_allowed must be a boolean.")
+        if "attribution" in entry and entry["attribution"] is not None and not isinstance(entry["attribution"], str):
+            raise BackgroundCatalogueError(f"{prefix}.attribution must be a string or null.")
         reviewed_on = entry.get("reviewed_on")
         try:
             review_date = date.fromisoformat(reviewed_on) if reviewed_on else None
@@ -161,7 +169,7 @@ def load_background_catalogue(
                 attribution_text=entry.get("attribution"),
                 allowed_platforms=tuple(platforms),
                 commercial_use_allowed=bool(entry.get("commercial_use_allowed", False)),
-                cost_usd=float(entry["cost_usd"]),
+                cost_usd=float(cost),
                 reviewed_by=entry.get("reviewed_by"),
                 reviewed_on=review_date,
             )
