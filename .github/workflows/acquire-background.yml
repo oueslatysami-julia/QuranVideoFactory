@@ -1,0 +1,87 @@
+name: Acquire one background candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_id:
+        description: "Short ID from docs/CANDIDATE_FOOTAGE_SHORTLIST.md (e.g. 01)"
+        required: true
+        type: string
+      source_url:
+        description: "Exact Pexels or Pixabay candidate page URL"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    name: Download, inspect and package one candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate source and candidate ID
+        env:
+          CANDIDATE_ID: ${{ inputs.candidate_id }}
+          SOURCE_URL: ${{ inputs.source_url }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          from urllib.parse import urlparse
+          candidate = os.environ["CANDIDATE_ID"].strip()
+          url = os.environ["SOURCE_URL"].strip()
+          parsed = urlparse(url)
+          if not re.fullmatch(r"[0-9]{2}", candidate):
+              raise SystemExit("candidate_id must be two digits, e.g. 01")
+          if parsed.scheme != "https" or parsed.hostname not in {"www.pexels.com", "pexels.com", "pixabay.com", "www.pixabay.com"}:
+              raise SystemExit("Only exact HTTPS Pexels/Pixabay source pages are accepted.")
+          if parsed.query or parsed.fragment:
+              raise SystemExit("Provide the clean source page URL without query or fragment.")
+          print(f"Accepted candidate {candidate}: {parsed.hostname}")
+          PY
+
+      - name: Install downloader and media inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg
+          python -m pip install --upgrade yt-dlp
+
+      - name: Download from the provider page
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          CANDIDATE_ID: ${{ inputs.candidate_id }}
+        run: |
+          mkdir -p acquired
+          yt-dlp --no-playlist --no-warnings --restrict-filenames \
+            --output "acquired/candidate-${CANDIDATE_ID}.%(ext)s" \
+            --format "bv*+ba/b" --merge-output-format mp4 \
+            --write-info-json "$SOURCE_URL"
+
+      - name: Verify media, extract technical metadata and hash
+        env:
+          CANDIDATE_ID: ${{ inputs.candidate_id }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(acquired/candidate-${CANDIDATE_ID}.*)
+          media=""
+          for f in "${files[@]}"; do
+            case "$f" in *.mp4|*.mov|*.webm|*.mkv) media="$f";; esac
+          done
+          test -n "$media" || { echo "No supported video file was downloaded."; exit 1; }
+          test -s "$media"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate -of json "$media" > acquired/technical-metadata.json
+          sha256sum "$media" > acquired/SHA256SUMS
+          printf '%s\n' "Downloaded file is pending human review. This workflow does not approve rights or editorial suitability." > acquired/REVIEW-REQUIRED.txt
+          cat acquired/technical-metadata.json
+          cat acquired/SHA256SUMS
+
+      - name: Upload temporary acquisition package
+        uses: actions/upload-artifact@v4
+        with:
+          name: qvf-background-${{ inputs.candidate_id }}
+          path: acquired/
+          retention-days: 7
+          if-no-files-found: error
