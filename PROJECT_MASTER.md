@@ -279,3 +279,13 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 ## Additional footage category coverage — 2026-12-23
 - Added seven more individually identified Pexels candidates to `docs/CANDIDATE_FOOTAGE_SHORTLIST.md`: waterfalls, mosque interiors/ornate architecture, and desert dunes.
 - These are source-page candidates only. No video binaries were downloaded or approved; exact clips still require complete playback, file hashing, archived licence evidence, crop/contrast review, and third-party-rights checks.
+
+
+## Direct background acquisition and visual-inspection test — 2026-12-23
+- Confirmed that Wikimedia Commons original-file downloads work from GitHub Actions without scraping the file page. Test clip: Tiny Water Fall-HD.ogv (Ogg Theora, 1280×720, 12.7127 s, 12,967,437 bytes).
+- Added automated four-frame contact-sheet generation, technical metadata, SHA-256, and a pending-review notice to the acquisition workflow. The acquisition workflow remains manual-dispatch for exact candidate URLs; it never marks media approved.
+- The first contact-sheet test exposed an escaped shell line-continuation error. Fixed the test workflow and reran automatically; run [51198564994](https://github.com/oueslatysami-julia/QuranVideoFactory/actions/runs/51198564994) completed successfully. Artifact [qvf-wikimedia-download-test](https://github.com/oueslatysami-julia/QuranVideoFactory/actions/runs/51198564994/artifacts/17606807715) contains the original clip, FFprobe metadata, SHA-256, and generated contact sheet. Artifact expires after 7 days.
+- The generated contact sheet was downloaded and visually inspected: four extracted frames show the waterfall scene; image generation and packaging succeeded. This is only a technical/visual preview, not rights or final editorial approval.
+- Fixed shell variable expansion in the production acquisition workflow's contact-sheet command.
+- Added additional Commons research candidates 28–34 covering vertical sea, waterfalls, and Mansourah Mosque interior. Candidates with CC BY-SA 4.0 are explicitly flagged for ShareAlike compatibility review and remain research-only.
+- Current limitation: GitHub Actions artifacts expire; no permanent free binary media store is yet integrated, and assets/backgrounds/catalogue.json remains empty.
