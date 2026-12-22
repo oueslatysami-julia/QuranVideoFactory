@@ -119,8 +119,9 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 - Default branch: `main`.
 - Initial product, social metadata, technical architecture, hosting/storage, and Arabic Quran typography research documents have been created.
 - Mandatory operating budget: €0 / $0; all previous paid-hosting scenarios are research comparisons only and are not approved implementation dependencies.
-- No production implementation is approved by this document.
-- Next milestone: review the architecture and research decisions, then run a controlled render feasibility benchmark using rights-cleared sample media.
+- Initial code foundation now exists: Python package metadata, a safe status CLI, one automated test, and a manually triggerable GitHub Actions quality-check workflow that installs FFmpeg. These files are scaffolding only; the video-rendering engine is not implemented yet.
+- The GitHub Actions workflow has been created but has not been run or verified in an actual Actions run.
+- Next milestone: implement and test the media/rendering pipeline in small modules, starting with synthetic test media and no real recitation until rights are cleared.
 
 ## 10. Social metadata
 
