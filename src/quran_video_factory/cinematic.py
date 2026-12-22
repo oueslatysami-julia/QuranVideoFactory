@@ -81,7 +81,7 @@ def render_scene_plan(
             f"scale={width}:{height}:force_original_aspect_ratio=increase,"
             f"crop={width}:{height},fps={fps},setsar=1,"
             f"eq=brightness={-darkness:.4f}:contrast=1.06:saturation=0.94,"
-            "vignette=PI/5,format=yuv420p[v{i}]"
+            f"vignette=PI/5,format=yuv420p[v{i}]"
         )
 
     current = "v0"
