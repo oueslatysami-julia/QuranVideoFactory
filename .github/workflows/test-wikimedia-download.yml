@@ -34,8 +34,8 @@ jobs:
           sha256sum test-media/tiny-waterfall.ogv | tee test-media/SHA256SUMS
           duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 test-media/tiny-waterfall.ogv)"
           fps="$(python -c 'import sys; d=float(sys.argv[1]); print(4/max(d, 0.25))' "$duration")"
-          ffmpeg -hide_banner -loglevel error -y -i test-media/tiny-waterfall.ogv \\
-            -vf "fps=${fps},scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,tile=2x2" \\
+          ffmpeg -hide_banner -loglevel error -y -i test-media/tiny-waterfall.ogv \
+            -vf "fps=${fps},scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,tile=2x2" \
             -frames:v 1 test-media/contact-sheet.jpg
           test -s test-media/contact-sheet.jpg
 
