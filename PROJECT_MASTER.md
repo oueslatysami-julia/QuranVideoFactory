@@ -268,3 +268,9 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Documented command usage in `docs/BACKGROUND_LIBRARY_AND_SELECTION.md`.
 - GitHub Actions run [51195522090](https://github.com/oueslatysami-julia/QuranVideoFactory/actions/runs/51195522090) completed successfully on code commit `0eea1ac598050954aaeb476d403077b5ea0248f9`: all Python tests, synthetic FFmpeg render, ffprobe validation, and temporary artifact upload passed.
 - No actual background media has been downloaded or added to the catalogue; it remains empty until individual source files are acquired and rights-reviewed. The intake command is now ready for those files.
+
+
+## Footage research expansion — 2026-12-23
+- Expanded `docs/CANDIDATE_FOOTAGE_SHORTLIST.md` with individual source-page candidates for vertical sea, misty forest, mountain sunrise, mosque silhouettes, and horizontal mosque/desert clips.
+- Rechecked the exact source pages and current Pexels/Pixabay licence-summary pages. These remain candidates only: no source binaries were downloaded, hashed, or approved; per-item third-party rights and full-clip visual inspection remain required.
+- Explicitly recorded crop risk for horizontal candidates and short duration for vertical cutaways. The shortlist now supports balanced curation rather than repeating one background family.
