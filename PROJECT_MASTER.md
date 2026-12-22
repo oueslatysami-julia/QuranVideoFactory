@@ -297,3 +297,13 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Expanded `docs/CANDIDATE_FOOTAGE_SHORTLIST.md` with three individually researched Wikimedia Commons candidates: Mma Legage waterfall (CC0, 640×360; low-resolution concern), Nopah Range/Mojave desert (CC0, 1920×1080; horizontal crop), and Second Glow cloud time-lapse (CC BY 2.0, 3840×2160; creator attribution required and helicopters appear at the beginning).
 - These are research-only candidates. No new media was downloaded, hash-verified, fully watched, or approved. The permanent background catalogue remains empty until actual files are acquired and reviewed.
 - The new shortlist commit is 5d9702bd0b7e5eeaf0a0e343e0c4addeabae601b. A new quality run is expected from this documentation-only commit; verify it before claiming its status.
+
+
+## 2026-12-23 — Persistent background storage experiment
+
+- Latest quality CI run 51199824859 on commit 7f40bca5f2d9092ce03a17643888e78dcd20782f completed successfully. Python tests, synthetic vertical FFmpeg render, ffprobe validation, and temporary demo artifact upload all passed.
+- Added .github/workflows/intake-commons-to-release.yml. It is designed to fetch the CC0 Nopah Range/Mojave Desert Commons video, run FFprobe, create a four-frame contact sheet, compute SHA-256, and upload the original plus evidence files to a GitHub draft release (qvf-background-inbox) using the automatic repository-scoped GITHUB_TOKEN.
+- Draft release is a quarantine area, not a production asset library. Candidate 036 remains pending full playback, crop, rights, and human review.
+- GitHub's current Releases documentation states up to 1,000 assets per release, each under 2 GiB, with no specified total release-size or bandwidth quota. This is useful for a zero-cost experiment, not a promise of unlimited service or guaranteed permanence. Official documentation: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases.
+- The new intake workflow has not yet been verified end-to-end. Do not claim permanent storage is working until a successful workflow run confirms release creation, asset upload, and download.
+- The background shortlist now includes candidates 35–37 (waterfall, desert range, sunset cloud time-lapse); all remain research-only.
