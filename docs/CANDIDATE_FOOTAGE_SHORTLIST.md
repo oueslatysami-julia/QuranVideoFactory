@@ -156,3 +156,22 @@ watched, and rights-reviewed.
 - Licence evidence: https://creativecommons.org/licenses/by/3.0/ and https://creativecommons.org/publicdomain/zero/1.0/
 
 Wikimedia Commons file pages expose the original media file and its licence information separately. Direct-file acquisition is now supported by the workflow for Commons file pages; this does not automatically approve the file or its suitability.
+
+
+## Additional Wikimedia Commons candidates — checked 2026-12-23
+
+These are separate individual video files, not a collage or generated composite. Their file pages show reuse licences, but each remains pending full playback and editorial review.
+
+| Candidate | Visual category | Creator | Source page | Page-reported media details | Licence | Initial assessment |
+|---|---|---|---|---|---|---|
+| 28 | Ocean / beach / sunset | Mathanprasath K | https://commons.wikimedia.org/wiki/File:The_blue_sky_kisses_the_green_ocean,_as_I_stand_on_the_shore_of_little_brown_sand,_watching_evening_melt_into_waves.webm | WebM VP8/Vorbis, 1080×1920 (9:16), 15 s, approx. 10.55 MB | CC BY 4.0 | Strong vertical source; retain creator credit and licence link. Inspect full clip and ensure no embedded text/audio is retained. |
+| 29 | Waterfall / nature | Termininja | https://commons.wikimedia.org/wiki/File:Bigora_waterfall.webm | WebM VP9/Opus, 1920×1080, 15 s, approx. 71.04 MB | CC0 1.0 | Clear rights route; horizontal crop and relatively large file are disadvantages. |
+| 30 | Waterfall / alpine nature | Flickr source credited on Commons page | https://commons.wikimedia.org/wiki/File:Savica_Waterfall_2018.webm | WebM VP8/Vorbis, 720×1280 (9:16), 16 s, approx. 10.58 MB | CC BY 2.0 | Useful vertical framing; preserve creator/source attribution. Verify the linked Flickr source and licence chain during review. |
+
+### Review evidence
+
+- Candidate 28: Commons page reports the original as 1080×1920, 15 seconds, and 10.55 MB; creator Mathanprasath K; CC BY 4.0. Source page: https://commons.wikimedia.org/wiki/File:The_blue_sky_kisses_the_green_ocean,_as_I_stand_on_the_shore_of_little_brown_sand,_watching_evening_melt_into_waves.webm
+- Candidate 29: Commons page reports 1920×1080, 15 seconds, and 71.04 MB; author Termininja; CC0 1.0. Source page: https://commons.wikimedia.org/wiki/File:Bigora_waterfall.webm
+- Candidate 30: Commons page reports 720×1280, 16 seconds, and 10.58 MB; CC BY 2.0. Source page: https://commons.wikimedia.org/wiki/File:Savica_Waterfall_2018.webm
+
+No candidate above is marked approved. A licence label alone does not replace checking the original file, source history, full playback, crop, quality, and attribution requirements.
