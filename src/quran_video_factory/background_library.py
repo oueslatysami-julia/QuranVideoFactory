@@ -7,19 +7,26 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
+from typing import Literal, Sequence
 
 from quran_video_factory.asset_registry import AssetRecord, Platform
 from quran_video_factory.scenes import VisualType
 
+OriginType = Literal[
+    "stock_footage", "stock_image", "ai_generated",
+    "original_capture", "public_domain",
+]
+
 
 @dataclass(frozen=True, slots=True)
 class BackgroundAsset:
-    """A visual category attached to a rights-tracked asset record."""
+    """A visual category and provenance attached to a rights-tracked asset."""
 
     record: AssetRecord
     visual_type: VisualType
     tags: tuple[str, ...] = ()
+    origin_type: OriginType = "stock_footage"
+    generation_details: dict[str, str] | None = None
 
     @property
     def asset_id(self) -> str:
