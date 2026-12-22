@@ -131,7 +131,6 @@ More individual candidates to broaden the visual library beyond forests and ocea
 | Candidate | Visual category | Creator | Source page | Page-reported media details | Initial assessment |
 |---|---|---|---|---|---|
 | 20 | Waterfall / green nature | Pavel Danilyuk | https://www.pexels.com/video/vertical-video-of-a-waterfalls-8859850/ | 2160×3840, 9:16, 15 s, 25 FPS | Strong high-resolution vertical waterfall option. |
-| 21 | Waterfall / forest | Vera Silkina | https://www.pexels.com/video/waterfall-in-forest-12110531/ | 2160×3840, 9:16, 13 s, 60 FPS | Good vertical framing and resolution; inspect motion blur and highlights. |
 | 22 | Waterfall / forest | Mehmet Ali Turan | https://www.pexels.com/video/beautiful-waterfalls-8830448/ | 1080×1920, 9:16, 25 s, 25 FPS | Longer vertical nature sequence; inspect whether the composition is too busy behind Arabic text. |
 | 23 | Mosque interior / architecture | Efnan | https://www.pexels.com/video/intricate-mosque-interior-with-stunning-architecture-34956636/ | 1080×1920, 9:16, 16 s, 29.97 FPS | Useful architectural detail; inspect for visible people, signage, or sensitive context. |
 | 24 | Mosque interior / dome | Zak H | https://www.pexels.com/video/elegant-mosque-interior-with-majestic-dome-34389337/ | 2160×3840, 9:16, 20 s, 60 FPS | High-resolution vertical interior; creator requests link/credit when shared. |
@@ -139,5 +138,8 @@ More individual candidates to broaden the visual library beyond forests and ocea
 | 26 | Desert / golden dunes | Ahmed | https://www.pexels.com/video/majestic-sand-dunes-in-golden-desert-sunset-34535413/ | 2160×3840, 9:16, 7 s, 60 FPS | Adds a distinct desert family; short cutaway, inspect framing and footprints. |
 
 These additions improve category balance (waterfalls, mosque interiors, desert),
-but they do not establish an approved library. All candidate records remain
-research-only until downloaded, hashed, fully watched, and rights-reviewed.
+but they do not establish an approved library. Candidate 21 was removed because
+it duplicated Candidate 02's exact Pexels source URL. Candidate 16 was replaced
+with a distinct mosque-facade clip. The shortlist now contains 25 unique source
+URLs. All candidate records remain research-only until downloaded, hashed, fully
+watched, and rights-reviewed.
