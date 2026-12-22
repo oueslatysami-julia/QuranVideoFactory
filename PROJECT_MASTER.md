@@ -125,11 +125,12 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 - GitHub Actions now installs FFmpeg, runs pytest, renders a synthetic demo, validates it with ffprobe, and uploads a one-day temporary artifact.
 - GitHub Actions run `51187510555` completed successfully: pytest passed, the synthetic FFmpeg demo rendered, ffprobe validation passed, and the temporary artifact upload passed.
 - A validated editorial scene-plan model is now implemented in `src/quran_video_factory/scenes.py`. It supports ordered scene categories, variable per-scene durations, transitions, optional asset references, and validation for empty plans, duplicate IDs, and invalid durations.
-- Scene planning is currently a data/validation layer only; it does not yet compose real footage or render cinematic transitions. No Quran text, recitation, or third-party media has been introduced.
+- Scene planning is now backed by `src/quran_video_factory/timeline.py`: it calculates exact start/end positions, explicit fade/dissolve overlaps, hard cuts, and final runtime. Overlaps are capped to protect short scenes. This is a tested timing engine, not yet a footage compositor; it does not acquire media or render transitions. No Quran text, recitation, or third-party media has been introduced.
 - GitHub Actions run `51187777092` completed successfully on commit `63534a31a8ead86bd957b96f72032917cb37b004`: Python tests, synthetic FFmpeg render, ffprobe validation, and temporary artifact upload all passed, including the scene-plan test suite.
 - Added `src/quran_video_factory/arabic_ass.py`, a dependency-free ASS subtitle document builder with configurable style, vertical-video PlayRes, timestamp conversion, safe text escaping, and validation of subtitle timing/order. It preserves supplied Arabic text; it does not verify Quran text or itself render/shaping-test Arabic glyphs.
 - Added `tests/test_arabic_ass.py` for Arabic text preservation, subtitle timing, escaping, invalid values, ordering, and style validation. A follow-up CI run must verify these latest changes.
-- Next milestone: run CI against the Arabic ASS builder and tests, then verify actual Arabic shaping and diacritic rendering through a compatible libass/HarfBuzz renderer and licensed font. Real recitation remains excluded until rights are cleared.
+- Added `tests/test_timeline.py` for transition overlap math, short-scene overlap caps, hard cuts, negative transition rejection, and empty timeline rejection. CI must verify the new module.
+- Next milestone: connect the timeline to an actual local-footage FFmpeg compositor, then verify Arabic shaping and diacritic rendering through a compatible libass/HarfBuzz renderer and licensed font. Real recitation remains excluded until rights are cleared.
 
 ## 10. Social metadata
 
