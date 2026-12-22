@@ -274,3 +274,8 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Expanded `docs/CANDIDATE_FOOTAGE_SHORTLIST.md` with individual source-page candidates for vertical sea, misty forest, mountain sunrise, mosque silhouettes, and horizontal mosque/desert clips.
 - Rechecked the exact source pages and current Pexels/Pixabay licence-summary pages. These remain candidates only: no source binaries were downloaded, hashed, or approved; per-item third-party rights and full-clip visual inspection remain required.
 - Explicitly recorded crop risk for horizontal candidates and short duration for vertical cutaways. The shortlist now supports balanced curation rather than repeating one background family.
+
+
+## Additional footage category coverage — 2026-12-23
+- Added seven more individually identified Pexels candidates to `docs/CANDIDATE_FOOTAGE_SHORTLIST.md`: waterfalls, mosque interiors/ornate architecture, and desert dunes.
+- These are source-page candidates only. No video binaries were downloaded or approved; exact clips still require complete playback, file hashing, archived licence evidence, crop/contrast review, and third-party-rights checks.
