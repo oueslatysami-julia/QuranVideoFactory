@@ -98,3 +98,16 @@ metadata, then reloads the catalogue to verify its path and hash. It never
 downloads media, copies or alters the original file, checks the provider's
 licence, or approves the asset. Use `qvf backgrounds-check` afterwards to
 validate the complete catalogue.
+
+
+## Persistent zero-budget media storage experiment
+
+GitHub Releases are being evaluated as a persistent binary store, separate from the Git source tree and the short-lived Actions artifact area. GitHub's current documentation states that a release can have up to 1,000 assets, each asset must be under 2 GiB, and it does not specify a total release-size or bandwidth quota. This is a published product limit, not a guarantee against abuse enforcement or future policy changes. See https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases.
+
+The repository now has a dedicated intake workflow at .github/workflows/intake-commons-to-release.yml. It is designed to download one specifically identified CC0 Commons candidate, inspect it with FFprobe, generate a four-frame contact sheet, calculate SHA-256, and upload the original plus review evidence to a draft GitHub Release named qvf-background-inbox. Draft status is deliberate: candidate files are quarantined and not approved for production or exposed as a published release.
+
+The workflow uses the repository-scoped automatic GITHUB_TOKEN with only contents: write; no personal access token or paid service is required. GitHub documents that this token is created for each workflow job and can authenticate the GitHub CLI when passed as GH_TOKEN: https://docs.github.com/en/actions/concepts/security/github_token and https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-github-cli.
+
+Not yet proven: the release-intake workflow has been committed but has not yet completed an end-to-end run. Until its first run confirms release creation, asset upload, and subsequent download, do not claim the media library is persistent or operational. The candidate remains pending rights and editorial review even if upload succeeds. A later approval process must publish only assets that have passed full playback, crop, rights, and human review.
+
+GitHub Releases are a storage option within the zero-cash constraint, but the project should retain a portable manifest and local backup/export procedure. Do not store source media in Git history.
