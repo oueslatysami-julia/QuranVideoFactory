@@ -67,3 +67,29 @@ files. This workflow does not itself generate or download assets. A record
 cannot become production-ready merely because its metadata passes validation:
 licence claims and visual suitability still require human review. All work
 must remain within the project's €0 / $0 budget.
+
+## Local intake command
+
+After placing an individual original media file on the machine running the
+project, register it without approving it:
+
+```bash
+qvf backgrounds-add ./media/waterfall.mp4 \
+  --asset-id waterfall-01 \
+  --kind video \
+  --category water \
+  --origin-type stock_footage \
+  --source-name Pexels \
+  --source-reference https://www.pexels.com/video/EXACT-ASSET-PAGE/
+```
+
+For an AI-generated still, use `--kind image --origin-type ai_generated` and
+also provide `--generation-tool`, `--generation-model`,
+`--prompt-reference`, and `--generated-on YYYY-MM-DD`.
+
+The command hashes the local file, appends a record with
+`rights_status=pending`, zero cost, no allowed platforms, and no approval
+metadata, then reloads the catalogue to verify its path and hash. It never
+downloads media, copies or alters the original file, checks the provider's
+licence, or approves the asset. Use `qvf backgrounds-check` afterwards to
+validate the complete catalogue.
