@@ -175,3 +175,23 @@ These are separate individual video files, not a collage or generated composite.
 - Candidate 30: Commons page reports 720×1280, 16 seconds, and 10.58 MB; CC BY 2.0. Source page: https://commons.wikimedia.org/wiki/File:Savica_Waterfall_2018.webm
 
 No candidate above is marked approved. A licence label alone does not replace checking the original file, source history, full playback, crop, quality, and attribution requirements.
+
+
+## Additional Commons candidates — architecture and vertical waterfalls — checked 2026-12-23
+
+| Candidate | Visual category | Creator | Source page | Original media | Licence / review note |
+|---|---|---|---|---|---|
+| 31 | Mosque interior, Mansourah Mosque, Tlemcen (Algeria) | Riad S.Bereksi (page author: Riad Salih) | https://commons.wikimedia.org/wiki/File:Visite_de_l'intérieur_de_la_mosquée_de_Mansourah,_Tlemcen.webm | WebM VP9/Opus, 1920×1080, 56 s, approx. 20 MB | CC BY-SA 4.0. Strong regional architecture relevance; horizontal crop; preserve attribution and assess ShareAlike obligations before using in a combined video. |
+| 32 | Vertical waterfall, Austria | PantheraLeo1359531 | https://commons.wikimedia.org/wiki/File:Wasserfall_in_Österreich_20170801.webm | WebM VP9/Opus, 2160×3840, 13 s, approx. 141.45 MB | CC BY-SA 4.0. Excellent vertical 4K framing, but large file and ShareAlike review required. |
+| 33 | Vertical waterfall, Asenema | Treysam | https://commons.wikimedia.org/wiki/File:Waterfall_at_Asenema.webm | WebM VP9/Opus, 1080×1920, 49 s, approx. 143.91 MB | CC BY-SA 4.0. Long vertical shot; large file and ShareAlike review required. |
+| 34 | Vertical waterfall, Smoky Mountains | Gerald Shields | https://commons.wikimedia.org/wiki/File:Smoky_Mountains_waterfall_001_june_2023_IMG_3568.webm | WebM VP9/Opus, 1080×1920, 7.6 s, approx. 21.76 MB | CC BY-SA 4.0. Convenient vertical short clip; ShareAlike review required. |
+
+### Licence compatibility warning
+
+Candidates 31–34 are **not cleared for production**. CC BY-SA requires attribution and share-alike treatment of adaptations. Since these clips may be combined with Quran recitation, subtitles, grading, transitions, and other material in a finished social video, do not assume the complete video can be distributed under the required compatible terms. Keep them as research-only until the project's intended output licence and reuse conditions are reviewed. Prefer CC0 or CC BY assets where possible to reduce this compatibility issue.
+
+Page evidence:
+- Candidate 31: original dimensions/duration/size at https://commons.wikimedia.org/wiki/File:Visite_de_l'intérieur_de_la_mosquée_de_Mansourah,_Tlemcen.webm; author and CC BY-SA 4.0 at same page.
+- Candidate 32: https://commons.wikimedia.org/wiki/File:Wasserfall_in_Österreich_20170801.webm
+- Candidate 33: https://commons.wikimedia.org/wiki/File:Waterfall_at_Asenema.webm
+- Candidate 34: https://commons.wikimedia.org/wiki/File:Smoky_Mountains_waterfall_001_june_2023_IMG_3568.webm
