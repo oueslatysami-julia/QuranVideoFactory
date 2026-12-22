@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuranVideoFactory background catalogue",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "kind", "category", "local_path", "source", "sha256", "cost_usd", "rights_status", "allowed_platforms"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["image", "video"]},
+          "category": {"enum": ["mosque", "nature", "mountains", "water", "sky", "desert", "architecture", "abstract"]},
+          "local_path": {"type": "string", "minLength": 1},
+          "source": {"type": "object", "required": ["name", "url_or_generation_record"], "properties": {"name": {"type": "string"}, "url_or_generation_record": {"type": "string"}}},
+          "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+          "licence_name": {"type": ["string", "null"]},
+          "licence_url": {"type": ["string", "null"]},
+          "rights_evidence": {"type": ["string", "null"]},
+          "attribution": {"type": ["string", "null"]},
+          "allowed_platforms": {"type": "array", "uniqueItems": true, "items": {"enum": ["tiktok", "instagram", "facebook"]}},
+          "commercial_use_allowed": {"type": "boolean"},
+          "cost_usd": {"type": "number", "minimum": 0},
+          "rights_status": {"enum": ["pending", "approved", "rejected"]},
+          "reviewed_by": {"type": ["string", "null"]},
+          "reviewed_on": {"type": ["string", "null"], "format": "date"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
