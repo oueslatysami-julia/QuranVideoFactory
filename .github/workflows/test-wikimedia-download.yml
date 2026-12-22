@@ -1,0 +1,41 @@
+name: Test direct Wikimedia background download
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/test-wikimedia-download.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install media inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg curl
+
+      - name: Download one openly licensed test clip directly
+        run: |
+          set -euo pipefail
+          mkdir -p test-media
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 \
+            --user-agent "QuranVideoFactory/1.0 (open-source background acquisition)" \
+            "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tiny_Water_Fall-HD.ogv" \
+            --output test-media/tiny-waterfall.ogv
+          test -s test-media/tiny-waterfall.ogv
+          file test-media/tiny-waterfall.ogv
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate -of json test-media/tiny-waterfall.ogv | tee test-media/technical-metadata.json
+          sha256sum test-media/tiny-waterfall.ogv | tee test-media/SHA256SUMS
+
+      - name: Upload verified test download
+        uses: actions/upload-artifact@v4
+        with:
+          name: qvf-wikimedia-download-test
+          path: test-media/
+          retention-days: 7
