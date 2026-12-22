@@ -249,3 +249,13 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - This is an integrity and metadata validator, not a licence-verification service. It cannot establish that a source licence is genuine or that a clip is visually suitable.
 - The starter catalogue remains empty; no real media files have been added or approved.
 - CI must pass on the latest commit before this milestone is considered verified.
+
+## 2026-12-23 — Explicit background provenance
+
+- Extended background records with an explicit origin type: stock footage, stock photography, AI-generated media, original capture, or public-domain material.
+- AI-generated records now require a generation record containing tool, model/version, prompt reference, and generation date. This is provenance only; it does not certify free usage or legal rights.
+- Added validation that stock footage is a video and stock photography is an image. The JSON Schema now describes these distinctions.
+- Updated catalogue tests for AI-generation metadata, stock-vs-generated separation, and invalid combinations.
+- Added the two-track cinematic background intake workflow to `docs/BACKGROUND_LIBRARY_AND_SELECTION.md`.
+- The catalogue remains empty and no new media has been acquired or approved. Real footage and generated artwork remain separate asset classes; both must pass file integrity, zero-cost, rights review, platform scope, and human visual approval.
+- CI status: pending verification for this commit series.
