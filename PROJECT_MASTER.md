@@ -209,3 +209,13 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Both remain candidates, not approved assets. Page-level metadata is not a substitute for downloading and inspecting the complete original file, recording its SHA-256, preserving current licence evidence, and checking third-party rights.
 - The current environment can inspect source pages but cannot retrieve the original binary video files through the available browsing route. Therefore no real-footage render or full-clip inspection is claimed in this milestone.
 - Next acceptance gate: obtain the exact original MP4 files through the provider's normal free-download interface, then run full technical inspection and compose a short test using the existing local-footage compositor. Do not replace these originals with screenshots, thumbnails, generated images, or synthetic stand-ins.
+
+
+## Local video inspection milestone
+- Added `src/quran_video_factory/media_inspector.py` and the `qvf inspect-video <path>` command.
+- The inspector uses the locally installed `ffprobe` to report container, duration, dimensions, aspect ratio, frame rate, video/audio codecs, audio presence, file size, and a SHA-256 hash of the exact file bytes.
+- The report explicitly marks rights as `NOT_CHECKED` and editorial status as `NOT_REVIEWED`. Technical inspection is not a licence decision or asset approval.
+- Added `tests/test_media_inspector.py`, including missing-file/tool checks and an FFmpeg-generated local fixture test. These tests still require a fresh CI run; they are not yet declared passed.
+- No third-party video has been downloaded or inspected as a complete original file in this environment. The Pexels candidate pages are discovery evidence only.
+- A further free Pexels waterfall candidate surfaced during research: https://www.pexels.com/video/waterfall-in-the-forest-6573052/ (page metadata reports vertical 1080×1920, 16 seconds, 29.97 FPS, free licence). It remains an unapproved candidate until the original file, current licence evidence, and full clip are checked.
+- Next gate: run CI for the inspector changes; then use the inspector against actual candidate MP4 files before any asset is approved or used in a production render.
