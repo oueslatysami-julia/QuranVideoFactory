@@ -238,3 +238,14 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Added an empty `catalogue.json` and a JSON Schema for traceable background records (origin, SHA-256, rights evidence, platforms, zero cost, review state).
 - The catalogue is intentionally empty: no generated or stock asset is claimed to be stored or approved yet.
 - This prepares a scalable asset intake process; it does not itself generate images or download footage.
+
+
+## 2026-12-23 — Executable background catalogue intake
+
+- Added `src/quran_video_factory/background_catalogue.py` to load the JSON catalogue into typed background records.
+- Relative media paths resolve from the catalogue directory. The loader checks required metadata, duplicate IDs, category/kind values, rights-record consistency, local file presence, and SHA-256 integrity.
+- Added `qvf backgrounds-check` to report catalogue totals and validate all referenced local files and hashes.
+- Added `tests/test_background_catalogue.py` for empty catalogue support, pending/approved records, platform scope, missing files, duplicate IDs, and hash mismatch.
+- This is an integrity and metadata validator, not a licence-verification service. It cannot establish that a source licence is genuine or that a clip is visually suitable.
+- The starter catalogue remains empty; no real media files have been added or approved.
+- CI must pass on the latest commit before this milestone is considered verified.
