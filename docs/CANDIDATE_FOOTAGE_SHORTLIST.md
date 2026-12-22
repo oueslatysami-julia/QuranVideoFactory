@@ -143,3 +143,16 @@ it duplicated Candidate 02's exact Pexels source URL. Candidate 16 was replaced
 with a distinct mosque-facade clip. The shortlist now contains 25 unique source
 URLs. All candidate records remain research-only until downloaded, hashed, fully
 watched, and rights-reviewed.
+
+## Candidate 27 — Small waterfall (Wikimedia Commons)
+- File page: https://commons.wikimedia.org/wiki/File:Tiny_Water_Fall-HD.ogv
+- Creator credited on file page: leeroy LIFEOFVIDS.
+- Original media: Ogg Theora, 1,280 × 720, approximately 13 seconds, 12.37 MB.
+- Licence shown on the file page: dual-licensed CC0 1.0 and CC BY 3.0; preserve attribution and the licence link as the conservative choice.
+- Editorial role: nature/waterfall cutaway; landscape source needs a deliberate 9:16 crop and quality inspection.
+- Acquisition route: Wikimedia Commons Special:Redirect/file endpoint, which serves the original file directly rather than scraping a stock-provider webpage.
+- Review: candidate only. Download, hash, watch the entire clip, inspect crop quality, and preserve a snapshot/link of the licence evidence before approval.
+- Source page: https://commons.wikimedia.org/wiki/File:Tiny_Water_Fall-HD.ogv
+- Licence evidence: https://creativecommons.org/licenses/by/3.0/ and https://creativecommons.org/publicdomain/zero/1.0/
+
+Wikimedia Commons file pages expose the original media file and its licence information separately. Direct-file acquisition is now supported by the workflow for Commons file pages; this does not automatically approve the file or its suitability.
