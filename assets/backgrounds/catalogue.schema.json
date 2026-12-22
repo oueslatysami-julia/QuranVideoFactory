@@ -9,13 +9,15 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["asset_id", "kind", "category", "local_path", "source", "sha256", "cost_usd", "rights_status", "allowed_platforms"],
+        "required": ["asset_id", "kind", "category", "origin_type", "local_path", "source", "sha256", "cost_usd", "rights_status", "allowed_platforms"],
         "properties": {
           "asset_id": {"type": "string", "minLength": 1},
           "kind": {"enum": ["image", "video"]},
-          "category": {"enum": ["mosque", "nature", "mountains", "water", "sky", "desert", "architecture", "abstract"]},
+          "category": {"enum": ["mosque", "nature", "mountains", "water", "sky", "desert", "architecture", "abstract", "landscape"]},
+          "origin_type": {"enum": ["stock_footage", "stock_image", "ai_generated", "original_capture", "public_domain"]},
           "local_path": {"type": "string", "minLength": 1},
-          "source": {"type": "object", "required": ["name", "url_or_generation_record"], "properties": {"name": {"type": "string"}, "url_or_generation_record": {"type": "string"}}},
+          "source": {"type": "object", "required": ["name", "url_or_generation_record"], "properties": {"name": {"type": "string", "minLength": 1}, "url_or_generation_record": {"type": "string", "minLength": 1}}, "additionalProperties": false},
+          "generation_details": {"type": "object", "required": ["tool", "model", "prompt_reference", "generated_on"], "properties": {"tool": {"type": "string", "minLength": 1}, "model": {"type": "string", "minLength": 1}, "prompt_reference": {"type": "string", "minLength": 1}, "generated_on": {"type": "string", "format": "date"}}, "additionalProperties": false},
           "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
           "licence_name": {"type": ["string", "null"]},
           "licence_url": {"type": ["string", "null"]},
@@ -28,6 +30,12 @@
           "reviewed_by": {"type": ["string", "null"]},
           "reviewed_on": {"type": ["string", "null"], "format": "date"}
         },
+        "allOf": [
+          {"if": {"properties": {"origin_type": {"const": "stock_footage"}}}, "then": {"properties": {"kind": {"const": "video"}}}},
+          {"if": {"properties": {"origin_type": {"const": "stock_image"}}}, "then": {"properties": {"kind": {"const": "image"}}}},
+          {"if": {"properties": {"origin_type": {"const": "ai_generated"}}}, "then": {"required": ["generation_details"]}},
+          {"if": {"properties": {"origin_type": {"enum": ["stock_footage", "stock_image", "original_capture", "public_domain"]}}}, "then": {"not": {"required": ["generation_details"]}}}
+        ],
         "additionalProperties": false
       }
     }
