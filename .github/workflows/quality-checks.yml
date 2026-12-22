@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   test:
-    name: Python tests and FFmpeg preflight
+    name: Python tests and synthetic FFmpeg render
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -46,5 +46,16 @@ jobs:
       - name: Run automated tests
         run: pytest
 
-      - name: Run application status check
-        run: qvf status
+      - name: Render synthetic vertical demo
+        run: qvf render-demo --output artifacts/synthetic-demo.mp4 --duration 3
+
+      - name: Validate demo with ffprobe
+        run: |
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of json artifacts/synthetic-demo.mp4
+
+      - name: Upload temporary demo artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qvf-synthetic-demo
+          path: artifacts/synthetic-demo.mp4
+          retention-days: 1
