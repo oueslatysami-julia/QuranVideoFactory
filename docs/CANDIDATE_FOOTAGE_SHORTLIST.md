@@ -93,3 +93,32 @@ Required before approval: download via the provider's normal interface, inspect 
 - [ ] AssetRegistry record approved for the exact platform(s).
 
 A provider page's free label is not a substitute for reviewing the exact file, current licence, or third-party rights. This shortlist is not legal advice and does not grant any rights.
+
+
+## Expanded individual footage candidates — checked 2026-12-23
+
+These are individual source pages, not downloaded or approved production assets.
+The pages currently label the items free; the exact source file, complete clip,
+current licence evidence, and any third-party rights still need local review.
+Do not put these in the approved catalogue yet.
+
+| Candidate | Visual category | Creator | Source page | Page-reported media details | Initial assessment |
+|---|---|---|---|---|---|
+| 09 | Sea / waves | Noir Thmpsn | https://www.pexels.com/video/waves-on-sea-shore-10562656/ | 1080×1920, 9:16, 48 s, 24 FPS | Strong vertical ocean option; check motion and text-safe composition. |
+| 10 | Misty forest / sunrise | Alex Moliski | https://www.pexels.com/video/breathtaking-misty-forest-at-sunrise-28903256/ | 2160×3840, 9:16, 6 s, 59.94 FPS | Excellent resolution and vertical framing; short duration means use as a scene segment. |
+| 11 | Mountain sunrise | Andreas Gusicov | https://www.pexels.com/video/serene-mountain-sunrise-with-hazy-peaks-32357791/ | 2160×3840, 9:16, 9 s, 30 FPS | Strong vertical candidate; inspect highlights and empty text area. |
+| 12 | Foggy forest / sunrise | Matthias Groeneveld | https://www.pexels.com/video/aerial-view-of-foggy-forest-at-sunrise-33498386/ | 1080×1920, 9:16, 34 s, 29.97 FPS | Useful longer vertical nature shot; inspect movement and contrast. |
+| 13 | Ocean / shore | Ruvim M | https://www.pexels.com/video/waves-in-the-sea-6734777/ | 2160×3840, 9:16, 30 s, 23.98 FPS | High-resolution vertical waves; inspect exact clip and text placement. |
+| 14 | Ocean / crashing waves | Taryn Elliott | https://www.pexels.com/video/waves-crashing-on-the-sea-9717006/ | 1080×1920, 9:16, 6 s, 25 FPS | Short vertical cutaway; avoid overusing similar sea imagery. |
+| 15 | Ocean / waves and currents | Çağrı KANMAZ | https://www.pexels.com/video/ocean-waves-and-currents-27697868/ | 1080×1920, 9:16, 17 s, 59.94 FPS | Good vertical option; creator asks for credit, so retain creator attribution even where not required. |
+| 16 | Mosque silhouette / dramatic sky | Reyhan | https://www.pexels.com/video/serene-mosque-silhouette-in-breathtaking-sky-35772129/ | 2160×3840, 9:16, 11 s, 60 FPS | Strong religious architecture option; black-and-white look may be a deliberate special mood, not the default. |
+| 17 | Mosque at sunset | Mohamed_hassan | https://pixabay.com/videos/sunset-mosque-minaret-dome-200421/ | MP4, 1920×1080, 30 FPS, 18 s (SD rendition shown) | Horizontal; only use after crop-safe inspection. Page states Pixabay Content License. |
+| 18 | Aerial mosque at sunset | samirsmier | https://pixabay.com/videos/mosque-islam-religion-worship-130073/ | MP4, 3840×2160, 29 FPS, 30 s (HD rendition shown) | Horizontal 4K; potentially useful crop/reframe, but check whether minaret/dome survives 9:16 crop. |
+| 19 | Desert dunes / sea / sand | Pixabay source page | https://pixabay.com/videos/sea-sand-desert-sand-dune-sky-92840/ | MP4, 3840×2160; published 2021 | Horizontal 4K candidate; inspect framing and crop before accepting. |
+
+### Licence review baseline
+
+- Pexels' current public licence page says its photos/videos may be downloaded, used for free, and modified; attribution is not required, but creator credit is appreciated. It also prohibits unaltered resale/redistribution as stock and misleading endorsement. Review identifiable people, brands, property, artwork, and any other third-party rights separately: https://www.pexels.com/license/
+- Pixabay's licence summary links to its Content License and terms. Each item remains subject to those terms and any applicable third-party rights; do not treat a page's "free" label as automatic approval: https://pixabay.com/service/license-summary/
+- Keep all candidates in research/pending status until the actual downloaded file is checked, hashed, watched from beginning to end, and its exact licence/source evidence is archived.
+- The list deliberately includes different visual families. Do not build a library from ten near-identical ocean or forest clips; next curation should fill desert, night sky, cloudscape, mountain/waterfall, and architectural interiors/exteriors while checking the same rights and crop criteria.
