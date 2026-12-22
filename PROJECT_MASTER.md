@@ -230,3 +230,11 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - This is selection logic only. It does not generate images, download stock footage, populate a library, or grant rights. The repository still needs actual local files and completed rights reviews before production can use them.
 - AI image generation remains a separate acquisition step; no paid API or unlimited free generation service is assumed.
 - CI status for this milestone: not yet verified.
+
+
+## 2026-12-23 — Background library structure
+
+- Added `assets/backgrounds/` with category layout guidance for mosque, nature, mountains, water, sky, desert, architecture, and abstract scenes.
+- Added an empty `catalogue.json` and a JSON Schema for traceable background records (origin, SHA-256, rights evidence, platforms, zero cost, review state).
+- The catalogue is intentionally empty: no generated or stock asset is claimed to be stored or approved yet.
+- This prepares a scalable asset intake process; it does not itself generate images or download footage.
