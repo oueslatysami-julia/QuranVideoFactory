@@ -219,3 +219,14 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - No third-party video has been downloaded or inspected as a complete original file in this environment. The Pexels candidate pages are discovery evidence only.
 - A further free Pexels waterfall candidate surfaced during research: https://www.pexels.com/video/waterfall-in-the-forest-6573052/ (page metadata reports vertical 1080×1920, 16 seconds, 29.97 FPS, free licence). It remains an unapproved candidate until the original file, current licence evidence, and full clip are checked.
 - Next gate: run CI for the inspector changes; then use the inspector against actual candidate MP4 files before any asset is approved or used in a production render.
+
+
+## 2026-12-23 — Background library selection milestone
+
+- Added `src/quran_video_factory/background_library.py`, a dependency-free selector for local background assets.
+- Selection is restricted to human-approved, zero-cost assets explicitly permitted for the target platform; missing/empty files are excluded.
+- Preferred visual categories are spread across the selected scenes, and recently used assets are deferred when fresh approved alternatives exist.
+- Added `tests/test_background_library.py` and `docs/BACKGROUND_LIBRARY_AND_SELECTION.md`.
+- This is selection logic only. It does not generate images, download stock footage, populate a library, or grant rights. The repository still needs actual local files and completed rights reviews before production can use them.
+- AI image generation remains a separate acquisition step; no paid API or unlimited free generation service is assumed.
+- CI status for this milestone: not yet verified.
