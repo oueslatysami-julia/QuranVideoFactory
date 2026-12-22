@@ -111,7 +111,11 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 - No production implementation is approved by this document.
 - Next milestone: complete evidence-based product, media-rights, platform, and technical research; then write a reviewed architecture and phased implementation plan.
 
-## 10. Open decisions
+## 10. Social metadata
+
+Captions, hashtags, platform-specific descriptions, cover text, accessibility text, and required credits are core production outputs for every video. They must be generated from verified passage and media records, validated, included in Telegram review, approved alongside the exact render, and measured after publication. See `docs/SOCIAL_METADATA_STRATEGY.md`.
+
+## 11. Open decisions
 
 - Exact Quran text source and verification method
 - Exact recitation source, file format, and licensing
