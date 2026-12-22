@@ -195,3 +195,20 @@ Page evidence:
 - Candidate 32: https://commons.wikimedia.org/wiki/File:Wasserfall_in_Österreich_20170801.webm
 - Candidate 33: https://commons.wikimedia.org/wiki/File:Waterfall_at_Asenema.webm
 - Candidate 34: https://commons.wikimedia.org/wiki/File:Smoky_Mountains_waterfall_001_june_2023_IMG_3568.webm
+
+
+## Additional Commons candidates — waterfall, desert, and cloudscape — checked 2026-12-23
+
+| Candidate | Visual category | Creator | Source page | Original media | Licence / initial assessment |
+|---|---|---|---|---|---|
+| 35 | Waterfall / nature | Kbmotswagole | https://commons.wikimedia.org/wiki/File:Mma_Legage_Waterfall_video.webm | WebM VP9/Opus, 640×360, 55 s, approx. 7.44 MB | CC0 1.0. Rights route is simple, but source resolution is low for a 1080×1920 master; research-only and likely unsuitable unless a small/soft background test proves acceptable. |
+| 36 | Desert mountains / wide landscape | Thomas Farley | https://commons.wikimedia.org/wiki/File:Nopah_Range_%26_Mojave_Desert.webm | WebM VP9/Opus, 1920×1080, 50 s, approx. 18.59 MB | CC0 1.0. Good distinct desert/mountain category; horizontal crop must be checked. |
+| 37 | Clouds / sunset time-lapse | John Fowler (away) | https://commons.wikimedia.org/wiki/File:Second_Glow_%28video%29.webm | WebM VP8, 3840×2160, 20 s, approx. 15.74 MB | CC BY 2.0. High-resolution sky option; creator credit and licence link required. The first moments include helicopters crossing the frame, so inspect and trim only if the remaining scene is coherent. |
+
+### Evidence and caveats
+
+- Candidate 35 file page reports 640×360, 55 seconds, 7.44 MB, author Kbmotswagole, and CC0 1.0: https://commons.wikimedia.org/wiki/File:Mma_Legage_Waterfall_video.webm
+- Candidate 36 file page reports 1920×1080, 50 seconds, 18.59 MB, author Thomas Farley, and CC0 1.0: https://commons.wikimedia.org/wiki/File:Nopah_Range_%26_Mojave_Desert.webm
+- Candidate 37 file page reports 3840×2160, 20 seconds, 15.74 MB, author John Fowler (away), and CC BY 2.0. Its description notes helicopters crossing at the beginning: https://commons.wikimedia.org/wiki/File:Second_Glow_%28video%29.webm
+
+All three remain research-only. In particular, CC0 does not solve the technical quality problem of low-resolution source footage, and CC BY still requires correct attribution. No file has been downloaded, watched end-to-end, or approved by this shortlist update.
