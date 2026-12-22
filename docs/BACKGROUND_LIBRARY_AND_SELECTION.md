@@ -1,54 +1,69 @@
-# Background library and automatic selection
+# Cinematic background production and intake workflow
 
-## Purpose
+## Two separate acquisition tracks
 
-QuranVideoFactory will not be built around two repeated pictures. The renderer
-will draw from a growing local library of distinct background assets, including
-AI-generated artwork and licensed stock footage. The selection engine in
-`src/quran_video_factory/background_library.py` handles the local selection
-step without requiring a paid API or external service.
+The catalogue records provenance explicitly. Never describe an AI-generated
+still as real footage, or a stock clip as generated artwork.
 
-## How the library grows
+### A. Real stock footage or photography
 
-1. Create or obtain a visual asset.
-2. Save the original file in the local asset store.
-3. Record its exact source, licence terms, evidence, attribution, zero-cost
-   status, and allowed platforms in the asset registry.
-4. A human reviews the licence and visual suitability.
-5. Only approved assets enter production selection.
+1. Find the exact individual asset page from a free provider.
+2. Check the current provider licence and any item-specific restrictions.
+3. Download the original file through the provider's normal interface.
+4. Inspect the complete file, not just its thumbnail: subject, motion, duration,
+   resolution, crop safety, watermark, embedded text, and visual quality.
+5. Record the exact source page, creator, licence evidence, attribution,
+   commercial-use status, platform scope, and any third-party-rights concerns.
+6. Store the original locally, calculate SHA-256, and run technical inspection.
+7. Keep the record pending until a human rights and editorial review is complete.
 
-AI-generated files must also be stored locally and recorded with their origin.
-The fact that an image was generated does not mean the generation service is
-free, grants unrestricted rights, or allows unlimited automated generation.
-No paid API or paid storage is assumed.
+### B. AI-generated backgrounds
 
-## Variety and repetition control
+1. Use only a genuinely zero-cost tool or local open-source model. No paid API,
+   subscription, credits, or required payment method may be introduced.
+2. Record the tool, exact model/version, prompt reference, and generation date.
+3. Save the original output locally without silently upscaling or altering it.
+4. Record the tool's applicable terms and evidence separately; generated does
+   not automatically mean unrestricted or cleared for commercial use.
+5. Calculate SHA-256 and inspect dimensions, artifacts, anatomy/architecture,
+   visual plausibility, text/watermarks, and 9:16 crop safety.
+6. Human-review the result and rights terms. It remains pending until approved.
 
-The selector:
-- filters out pending/rejected assets and assets not approved for the target platform;
-- ignores missing or empty local files;
-- spreads preferred visual categories across a video when enough assets exist;
-- defers recently used assets when fresh approved alternatives exist;
-- refuses to silently fill a video with too few eligible assets.
+## Catalogue provenance fields
 
-Recent-use history must be persisted by the future production scheduler. This
-module accepts that history but does not yet own a database or scheduler.
+Every record has an origin_type:
+- stock_footage: real video acquired from a stock source;
+- stock_image: real still photography;
+- ai_generated: generated image or video, with generation_details;
+- original_capture: footage or photography created by the project owner;
+- public_domain: an item whose public-domain status is evidenced and reviewed.
 
-## Important current limitation
+AI-generated entries must include tool, model, prompt_reference, and
+generated_on. These details identify provenance; they do not prove that the
+tool was free or that the output is legally unrestricted.
 
-This is the selection engine, not a populated image library and not an
-AI-generation integration. The repository does not yet contain a bulk library
-of approved backgrounds. Each file still needs to be created/downloaded,
-reviewed, and registered. Do not describe a candidate, thumbnail, or generated
-chat image as a production-ready repository asset until its actual file is
-stored, its origin/licence is recorded, and the review is complete.
+Stock footage must be a video record; stock photography must be an image
+record. All origins still pass the common file-hash, zero-cost, rights-evidence,
+platform-scope, and human-approval gates.
 
-## Acceptance checks
+## Quality target for cinematic backgrounds
 
-- An unapproved asset can never be selected.
-- A file missing from local storage can never be selected.
-- IDs are unique within the candidate pool.
-- Preferred visual categories are distributed where possible.
-- Recently used assets are deferred when alternatives exist.
-- The requested number of distinct assets is mandatory; insufficient eligible
-  assets produce a clear error rather than repetition.
+Build a varied library rather than repeating two images. Prioritise:
+- moving nature: forests, rivers, waterfalls, rain, clouds, mountains;
+- mosque architecture and courtyards where use and depiction are appropriate;
+- wide landscapes, deserts, coastlines, dawn/dusk skies;
+- controlled camera motion, calm natural movement, and sufficient clip length;
+- clean high-resolution originals that can be cropped to 9:16.
+
+For generated artwork, avoid fake Quranic calligraphy, pseudo-Arabic text,
+invented religious symbols, implausible mosque geometry, and visual details
+that could be mistaken for documentary depictions of sacred places. Do not
+embed Quran verses or recitation into a background asset.
+
+## Current limitations
+
+The repository still has an empty starter catalogue and no approved background
+files. This workflow does not itself generate or download assets. A record
+cannot become production-ready merely because its metadata passes validation:
+licence claims and visual suitability still require human review. All work
+must remain within the project's €0 / $0 budget.
