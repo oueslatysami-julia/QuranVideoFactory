@@ -94,6 +94,15 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 9. Publish only through a validated, authorised integration.
 10. Record the result and available performance metrics.
 
+## 8.1 Zero-budget constraint (mandatory)
+
+- The project must be designed and operated with a total cash budget of €0 / $0 unless the user explicitly changes this requirement.
+- Do not recommend or depend on paid VPS instances, paid storage, paid APIs, paid fonts, paid stock media, paid subscriptions, or services that require a payment method as a prerequisite.
+- Prefer open-source software and genuinely free services. Verify current free-tier limits, eligibility, scheduling restrictions, storage/egress limits, and usage terms before depending on any provider.
+- A free tier is not equivalent to guaranteed capacity or uptime. Clearly document limitations and do not promise reliable three-video-per-day unattended production until a real benchmark proves it.
+- If no genuinely free hosted compute can meet the workload, keep the code portable and provide a zero-cost manual/on-demand execution path; do not silently introduce paid infrastructure.
+- Rights clearance remains mandatory even when a media source is free to download. Public availability does not mean free reuse.
+
 ## 8. Development rules
 
 - Research and specification come before implementation.
@@ -108,7 +117,8 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 
 - Repository: public GitHub repository `oueslatysami-julia/QuranVideoFactory`.
 - Default branch: `main`.
-- Initial product, social metadata, technical architecture, hosting/storage cost, and Arabic Quran typography research documents have been created.
+- Initial product, social metadata, technical architecture, hosting/storage, and Arabic Quran typography research documents have been created.
+- Mandatory operating budget: €0 / $0; all previous paid-hosting scenarios are research comparisons only and are not approved implementation dependencies.
 - No production implementation is approved by this document.
 - Next milestone: review the architecture and research decisions, then run a controlled render feasibility benchmark using rights-cleared sample media.
 
@@ -116,9 +126,9 @@ This is an experiment, not a fixed rule. Evaluate it using watch time, completio
 
 Captions, hashtags, platform-specific descriptions, cover text, accessibility text, and required credits are core production outputs for every video. They must be generated from verified passage and media records, validated, included in Telegram review, approved alongside the exact render, and measured after publication. See `docs/SOCIAL_METADATA_STRATEGY.md`.
 
-## 11. Hosting, storage and cost research
+## 11. Hosting, storage and zero-budget execution
 
-See `docs/HOSTING_STORAGE_COST_RESEARCH.md` for workload assumptions, compute options, object-storage pricing, Telegram's review-upload limit, budget scenarios, backup/retention requirements, and the benchmark required before selecting a provider.
+See `docs/HOSTING_STORAGE_COST_RESEARCH.md` for workload assumptions and the free-only feasibility review. Paid-hosting options in that document are comparison context only; they must not be selected or used unless the user explicitly changes the €0 budget constraint. A free hosted runner must pass a real render benchmark before being treated as capable of three daily videos.
 
 ## 12. Quran typography and fonts
 
@@ -130,7 +140,7 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Exact recitation source, file format, and licensing
 - Asset providers and license-tracking process
 - Rendering stack and Arabic font/rendering decision
-- Final deployment host, region, and budget
+- Final genuinely free execution environment and its verified limits
 - Storage provider and retention policy
 - Telegram approval interaction and audit trail
 - Platform publishing method and account eligibility
