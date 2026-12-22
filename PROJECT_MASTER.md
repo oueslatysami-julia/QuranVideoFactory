@@ -177,3 +177,11 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Requires exact asset page and licence evidence, platform-by-platform permission, commercial-use review, attribution, human approval, local file integrity hash, and technical quality metadata.
 - Defines cinematic quality categories and anti-repetition tracking; licensed footage is not automatically editorially suitable.
 - No provider or individual asset is pre-approved by this policy. Each exact asset and current terms must be checked before use.
+
+
+## Free footage source screening
+- Added `docs/FREE_FOOTAGE_SOURCE_RESEARCH.md` with official provider terms and project-specific screening for Pexels, Pixabay, Mixkit, and Wikimedia Commons.
+- Preferred candidates for initial manual curation: Pexels and Pixabay, subject to exact item review.
+- Mixkit is conditional: accept only items explicitly under its Free Video License; reject Restricted Video License items for potentially monetized social publishing.
+- Wikimedia Commons is a secondary, item-by-item source because attribution and share-alike obligations vary by file.
+- No provider or individual clip is blanket-approved. Third-party rights in depicted people, brands, artwork, and property remain separate checks.
