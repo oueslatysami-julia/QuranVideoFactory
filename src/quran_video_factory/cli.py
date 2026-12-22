@@ -8,6 +8,7 @@ import platform
 import shutil
 import sys
 
+from quran_video_factory.background_catalogue import load_background_catalogue
 from quran_video_factory.media_inspector import inspect_video
 from quran_video_factory.render import render_synthetic_demo
 
@@ -34,6 +35,15 @@ def main() -> int:
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("status", help="Show a safe runtime status summary.")
 
+    catalogue_parser = subparsers.add_parser(
+        "backgrounds-check",
+        help="Validate the local background catalogue and file hashes.",
+    )
+    catalogue_parser.add_argument(
+        "--catalogue", default="assets/backgrounds/catalogue.json",
+        help="Path to the background catalogue JSON.",
+    )
+
     inspect_parser = subparsers.add_parser(
         "inspect-video",
         help="Inspect a local video file (technical checks only; no rights approval).",
@@ -53,6 +63,23 @@ def main() -> int:
     if args.command == "status":
         print(json.dumps(build_status(), ensure_ascii=False, indent=2))
         return 0
+    if args.command == "backgrounds-check":
+        try:
+            assets = load_background_catalogue(args.catalogue)
+            summary = {
+                "status": "success",
+                "catalogue": args.catalogue,
+                "asset_count": len(assets),
+                "pending": sum(x.record.rights_status == "pending" for x in assets),
+                "approved": sum(x.record.rights_status == "approved" for x in assets),
+                "rejected": sum(x.record.rights_status == "rejected" for x in assets),
+                "note": "Integrity validation only; licence claims are not independently verified.",
+            }
+            print(json.dumps(summary, ensure_ascii=False, indent=2))
+            return 0
+        except Exception as exc:
+            print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            return 1
     if args.command == "inspect-video":
         try:
             print(json.dumps(inspect_video(args.input), ensure_ascii=False, indent=2))
