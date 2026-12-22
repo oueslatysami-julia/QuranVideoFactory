@@ -1,0 +1,123 @@
+# QuranVideoFactory — Project Master
+
+## 1. Project mission
+
+Build a new, independent system that produces high-quality cinematic Quran videos reliably and consistently. This repository is the sole source of truth for this project. Do not import code, assets, or assumptions from unrelated previous projects.
+
+## 2. Initial product requirements
+
+- Produce three videos per day.
+- Primary reciter: Sheikh Yasser Al-Dosari.
+- Support variable video durations selected according to the passage and editorial plan.
+- Use a varied visual library: nature, mosques, landscapes, skies, architecture, and other respectful spiritual scenes.
+- Target vertical-first distribution for TikTok, Instagram, and Facebook.
+- Send each rendered video to Telegram for human review and approval before publication.
+- Do not publish automatically until platform integrations, permissions, and approval safeguards have been designed and explicitly validated.
+
+These are initial requirements and may be refined after research.
+
+## 3. Non-negotiable quality and integrity requirements
+
+### Quranic correctness
+- Use a trusted, verified Quran text source.
+- Store surah and ayah references with every passage.
+- Validate the displayed Arabic text, diacritics, verse order, and passage boundaries.
+- Ensure the recitation audio corresponds exactly to the displayed passage.
+- Never silently truncate, reorder, or fabricate Quranic text.
+- Require a human verification step for content where automated matching is uncertain.
+
+### Audio and media rights
+- Verify the licensing and permitted use of every recitation recording.
+- Verify the licensing and permitted use of every background video, image, font, and other asset.
+- Track source, license, attribution requirements, and usage restrictions in an asset register.
+- Do not assume that publicly accessible media is free to reuse.
+
+### Visual and audio production
+- Aim for cinematic, polished visuals rather than repetitive static backgrounds.
+- Use intentional composition, restrained motion, smooth transitions, legible Arabic typography, and consistent color treatment.
+- Preserve clear audio, natural recitation pacing, and appropriate loudness.
+- Render and validate the final output before sending it for approval.
+
+### Reliability and safety
+- Make production jobs traceable and repeatable.
+- Detect missing media, invalid durations, rendering failures, and incomplete output files.
+- Avoid duplicate daily deliveries through stable job identifiers and delivery records.
+- Keep credentials and tokens out of source code, logs, and committed files.
+- Maintain a clear human approval gate before publishing.
+
+## 4. Research required before implementation
+
+Research and document:
+1. Successful Quran video formats on YouTube and TikTok, distinguishing cumulative views from recent performance.
+2. Common visual approaches, durations, passage types, pacing, and presentation patterns.
+3. Official platform requirements and available publishing APIs for TikTok, Instagram, and Facebook.
+4. Quran text sources and recitation audio licensing, especially for Yasser Al-Dosari recordings.
+5. Legal reuse conditions for background footage, images, fonts, and music-free production assets.
+6. Technical options for rendering, Arabic typography, audio alignment, storage, scheduling, and Telegram review.
+
+Treat observed correlations as hypotheses, not guaranteed growth formulas. Cite sources and record uncertainty.
+
+## 5. Proposed system areas
+
+The architecture is not final until the research and technical design are reviewed. Expected areas include:
+- Passage catalogue and metadata
+- Recitation and media asset catalogue
+- Editorial calendar and daily selection
+- Audio preparation and validation
+- Visual scene planning and rendering
+- Arabic text layout and timing
+- Quality-control checks
+- Telegram review and approval
+- Publication adapters (only after approval and platform validation)
+- Delivery history, logs, metrics, and reporting
+
+## 6. Initial daily content hypothesis
+
+A possible test mix is:
+- One short, recognisable verse or passage
+- One connected passage from a well-known surah
+- One longer recitation or carefully selected passage
+
+This is an experiment, not a fixed rule. Evaluate it using watch time, completion rate, replays, shares, saves, and other available platform metrics.
+
+## 7. Delivery workflow
+
+1. Select a verified passage and editorial brief.
+2. Resolve the exact recitation recording and licensed visual assets.
+3. Prepare and validate the audio.
+4. Build the scene plan and Arabic text timing.
+5. Render the vertical video.
+6. Run automated quality checks.
+7. Send the video and review information to Telegram.
+8. Wait for explicit human approval.
+9. Publish only through a validated, authorised integration.
+10. Record the result and available performance metrics.
+
+## 8. Development rules
+
+- Research and specification come before implementation.
+- Work in small, reviewable phases.
+- Define acceptance criteria and tests before declaring a phase complete.
+- Do not advance while critical tests are failing.
+- Document architecture decisions, limitations, and unresolved questions.
+- Do not expose secrets or personal identifiers in repository content.
+- Do not add dependencies or services without explaining their purpose, cost, and operational impact.
+
+## 9. Current status
+
+- Repository: public GitHub repository `oueslatysami-julia/QuranVideoFactory`.
+- Default branch: `main`.
+- This document records the initial project brief only.
+- No production implementation is approved by this document.
+- Next milestone: complete evidence-based product, media-rights, platform, and technical research; then write a reviewed architecture and phased implementation plan.
+
+## 10. Open decisions
+
+- Exact Quran text source and verification method
+- Exact recitation source, file format, and licensing
+- Asset providers and license-tracking process
+- Rendering stack and hosting/runtime requirements
+- Storage and retention policy
+- Telegram approval interaction and audit trail
+- Platform publishing method and account eligibility
+- Video quality thresholds and automated test suite
