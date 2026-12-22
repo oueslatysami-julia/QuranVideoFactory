@@ -120,3 +120,39 @@ def test_empty_starter_catalogue_loads(tmp_path):
     path = tmp_path / "catalogue.json"
     path.write_text(json.dumps({"schema_version": 1, "assets": []}), encoding="utf-8")
     assert load_background_catalogue(path) == ()
+
+
+@pytest.mark.parametrize("bad_category", [[], {}, None])
+def test_rejects_non_string_category_without_crashing(tmp_path, bad_category):
+    path = write_catalogue(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["assets"][0]["category"] = bad_category
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(BackgroundCatalogueError, match="category is unsupported"):
+        load_background_catalogue(path)
+
+
+@pytest.mark.parametrize("bad_cost", [True, float("nan"), float("inf"), -1])
+def test_rejects_invalid_cost_values(tmp_path, bad_cost):
+    path = write_catalogue(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["assets"][0]["cost_usd"] = bad_cost
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(BackgroundCatalogueError, match="cost_usd"):
+        load_background_catalogue(path)
+
+
+def test_rejects_non_boolean_commercial_use_flag(tmp_path):
+    path = write_catalogue(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["assets"][0]["commercial_use_allowed"] = "yes"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(BackgroundCatalogueError, match="commercial_use_allowed"):
+        load_background_catalogue(path)
+
+
+@pytest.mark.parametrize("bad_hash", ["z" * 64, "0" * 63, None])
+def test_rejects_malformed_hashes(tmp_path, bad_hash):
+    path = write_catalogue(tmp_path, sha_override=bad_hash)
+    with pytest.raises(BackgroundCatalogueError, match="sha256"):
+        load_background_catalogue(path)
