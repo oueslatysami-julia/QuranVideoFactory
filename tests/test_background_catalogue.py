@@ -151,7 +151,7 @@ def test_rejects_non_boolean_commercial_use_flag(tmp_path):
         load_background_catalogue(path)
 
 
-@pytest.mark.parametrize("bad_hash", ["z" * 64, "0" * 63, None])
+@pytest.mark.parametrize("bad_hash", ["z" * 64, "0" * 63, "not-a-hash"])
 def test_rejects_malformed_hashes(tmp_path, bad_hash):
     path = write_catalogue(tmp_path, sha_override=bad_hash)
     with pytest.raises(BackgroundCatalogueError, match="sha256"):
