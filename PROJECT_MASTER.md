@@ -200,3 +200,12 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - The darkness parameter is bounded from 0.0 (no brightness reduction) to 0.5; values outside that range are rejected to prevent accidental over-darkening.
 - Added tests for invalid darkness values and a real FFmpeg render using the grading filter.
 - This is a technical baseline, not a final artistic preset. The grade must be reviewed against varied licensed footage; scene-specific exposure tuning and a soft lower text-safe gradient remain future visual calibration work.
+
+
+## Candidate page verification — 2026-12-22
+- Re-opened the exact Pexels item pages for Candidate 01 and Candidate 06.
+- Candidate 01 (Şahin Durmaz, Pexels video 13044932): page currently reports Free licence, 1080×1920, 9:16, 14 seconds, 30 FPS. Source page: https://www.pexels.com/video/waterfall-in-forest-13044932/
+- Candidate 06 (Reyhan, Pexels video 35772129): page currently reports Free licence, 2160×3840, 9:16, 11 seconds, 60 FPS. Source page: https://www.pexels.com/video/serene-mosque-silhouette-in-breathtaking-sky-35772129/
+- Both remain candidates, not approved assets. Page-level metadata is not a substitute for downloading and inspecting the complete original file, recording its SHA-256, preserving current licence evidence, and checking third-party rights.
+- The current environment can inspect source pages but cannot retrieve the original binary video files through the available browsing route. Therefore no real-footage render or full-clip inspection is claimed in this milestone.
+- Next acceptance gate: obtain the exact original MP4 files through the provider's normal free-download interface, then run full technical inspection and compose a short test using the existing local-footage compositor. Do not replace these originals with screenshots, thumbnails, generated images, or synthetic stand-ins.
