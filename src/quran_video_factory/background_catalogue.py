@@ -1,6 +1,7 @@
 """Load and validate the on-disk background catalogue.
 
-The loader verifies file existence and SHA-256 integrity. It does not verify
+The loader verifies file existence and SHA-256 integrity. It distinguishes
+stock, original, public-domain, and AI-generated origins, but does not verify
 licence claims, inspect visual suitability, or grant rights approval.
 """
 from __future__ import annotations
@@ -9,7 +10,6 @@ import hashlib
 import json
 from datetime import date
 from pathlib import Path
-from typing import Any
 
 from quran_video_factory.asset_registry import AssetRecord
 from quran_video_factory.background_library import BackgroundAsset
@@ -46,8 +46,8 @@ def load_background_catalogue(
         if not isinstance(entry, dict):
             raise BackgroundCatalogueError(f"{prefix} must be an object.")
         required = (
-            "asset_id", "kind", "category", "local_path", "source", "sha256",
-            "cost_usd", "rights_status", "allowed_platforms",
+            "asset_id", "kind", "category", "origin_type", "local_path",
+            "source", "sha256", "cost_usd", "rights_status", "allowed_platforms",
         )
         missing = [key for key in required if key not in entry]
         if missing:
@@ -68,6 +68,40 @@ def load_background_catalogue(
         kind = entry["kind"]
         if kind not in {"image", "video"}:
             raise BackgroundCatalogueError(f"{prefix}.kind is unsupported.")
+        origin_type = entry["origin_type"]
+        if origin_type not in {
+            "stock_footage", "stock_image", "ai_generated",
+            "original_capture", "public_domain",
+        }:
+            raise BackgroundCatalogueError(f"{prefix}.origin_type is unsupported.")
+        if origin_type == "stock_footage" and kind != "video":
+            raise BackgroundCatalogueError(f"{prefix} stock_footage assets must be videos.")
+        if origin_type == "stock_image" and kind != "image":
+            raise BackgroundCatalogueError(f"{prefix} stock_image assets must be images.")
+
+        generation = entry.get("generation_details")
+        if origin_type == "ai_generated":
+            if not isinstance(generation, dict):
+                raise BackgroundCatalogueError(
+                    f"{prefix}.generation_details is required for AI-generated assets."
+                )
+            for field in ("tool", "model", "prompt_reference", "generated_on"):
+                value = generation.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    raise BackgroundCatalogueError(
+                        f"{prefix}.generation_details.{field} must be non-empty."
+                    )
+            try:
+                date.fromisoformat(generation["generated_on"])
+            except ValueError as exc:
+                raise BackgroundCatalogueError(
+                    f"{prefix}.generation_details.generated_on must be YYYY-MM-DD."
+                ) from exc
+        elif generation is not None:
+            raise BackgroundCatalogueError(
+                f"{prefix}.generation_details is only valid for ai_generated assets."
+            )
+
         source_info = entry["source"]
         if not isinstance(source_info, dict):
             raise BackgroundCatalogueError(f"{prefix}.source must be an object.")
@@ -131,7 +165,10 @@ def load_background_catalogue(
                 reviewed_by=entry.get("reviewed_by"),
                 reviewed_on=review_date,
             )
-            result.append(BackgroundAsset(record, category))
+            result.append(BackgroundAsset(
+                record, category, origin_type=origin_type,
+                generation_details=generation,
+            ))
         except (TypeError, ValueError) as exc:
             raise BackgroundCatalogueError(f"{prefix} is invalid: {exc}") from exc
 
