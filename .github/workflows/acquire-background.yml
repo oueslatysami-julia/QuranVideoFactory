@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       candidate_id:
-        description: "Short ID from docs/CANDIDATE_FOOTAGE_SHORTLIST.md (e.g. 01)"
+        description: "Short ID from the footage shortlist (e.g. 01)"
         required: true
         type: string
       source_url:
-        description: "Exact Pexels or Pixabay candidate page URL"
+        description: "Exact Pexels, Pixabay, or Wikimedia Commons file page URL"
         required: true
         type: string
 
@@ -27,28 +27,58 @@ jobs:
           SOURCE_URL: ${{ inputs.source_url }}
         run: |
           python - <<'PY'
-          import os
-          import re
+          import os, re
           from urllib.parse import urlparse
           candidate = os.environ["CANDIDATE_ID"].strip()
           url = os.environ["SOURCE_URL"].strip()
           parsed = urlparse(url)
+          allowed = {"www.pexels.com", "pexels.com", "pixabay.com", "www.pixabay.com", "commons.wikimedia.org"}
           if not re.fullmatch(r"[0-9]{2}", candidate):
               raise SystemExit("candidate_id must be two digits, e.g. 01")
-          if parsed.scheme != "https" or parsed.hostname not in {"www.pexels.com", "pexels.com", "pixabay.com", "www.pixabay.com"}:
-              raise SystemExit("Only exact HTTPS Pexels/Pixabay source pages are accepted.")
+          if parsed.scheme != "https" or parsed.hostname not in allowed:
+              raise SystemExit("Only exact HTTPS Pexels/Pixabay/Wikimedia Commons pages are accepted.")
           if parsed.query or parsed.fragment:
               raise SystemExit("Provide the clean source page URL without query or fragment.")
+          if parsed.hostname == "commons.wikimedia.org" and not parsed.path.startswith("/wiki/File:"):
+              raise SystemExit("Wikimedia URL must be an exact /wiki/File:... page.")
           print(f"Accepted candidate {candidate}: {parsed.hostname}")
           PY
 
-      - name: Install downloader and media inspection tools
+      - name: Install media inspection tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends ffmpeg
+          sudo apt-get install --yes --no-install-recommends ffmpeg curl
           python -m pip install --upgrade "yt-dlp[default,curl-cffi]"
 
-      - name: Download from the provider page
+      - name: Download Wikimedia original file directly
+        if: contains(inputs.source_url, 'commons.wikimedia.org/wiki/File:')
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          CANDIDATE_ID: ${{ inputs.candidate_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p acquired
+          python - <<'PY'
+          import os
+          from urllib.parse import unquote
+          path = os.environ["SOURCE_URL"].split("/wiki/File:", 1)[1]
+          title = unquote(path)
+          if not title or "/" in title:
+              raise SystemExit("Invalid Wikimedia file title.")
+          with open("acquired/file-title.txt", "w", encoding="utf-8") as f:
+              f.write(title)
+          PY
+          title="$(cat acquired/file-title.txt)"
+          extension="${title##*.}"
+          encoded_title="$(python -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$title")"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 \
+            --user-agent "QuranVideoFactory/1.0 (open-source background acquisition)" \
+            "https://commons.wikimedia.org/wiki/Special:Redirect/file/${encoded_title}" \
+            --output "acquired/candidate-${CANDIDATE_ID}.${extension}"
+          test -s "acquired/candidate-${CANDIDATE_ID}.${extension}"
+
+      - name: Download Pexels or Pixabay provider page
+        if: "!contains(inputs.source_url, 'commons.wikimedia.org/wiki/File:')"
         env:
           SOURCE_URL: ${{ inputs.source_url }}
           CANDIDATE_ID: ${{ inputs.candidate_id }}
@@ -69,7 +99,7 @@ jobs:
           files=(acquired/candidate-${CANDIDATE_ID}.*)
           media=""
           for f in "${files[@]}"; do
-            case "$f" in *.mp4|*.mov|*.webm|*.mkv) media="$f";; esac
+            case "$f" in *.mp4|*.mov|*.webm|*.mkv|*.ogv) media="$f";; esac
           done
           test -n "$media" || { echo "No supported video file was downloaded."; exit 1; }
           test -s "$media"
