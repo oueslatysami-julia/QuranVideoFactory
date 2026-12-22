@@ -170,3 +170,10 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Approval requires a recorded licence name and URL, evidence reference, reviewer, review date, and at least one allowed platform. Attribution-required assets must include attribution text.
 - Added `tests/test_asset_registry.py` for pending-state blocking, platform restrictions, missing evidence, attribution, duplicate platforms, and zero-budget enforcement.
 - This catalogue does not itself verify a licence or grant rights. Human review of the actual source terms remains mandatory; no media has been bundled or approved by this code.
+
+
+## Cinematic visual asset intake policy
+- Added `docs/ASSET_CATALOGUE_POLICY.md` defining a strict zero-cost intake and rights-review process for every visual asset.
+- Requires exact asset page and licence evidence, platform-by-platform permission, commercial-use review, attribution, human approval, local file integrity hash, and technical quality metadata.
+- Defines cinematic quality categories and anti-repetition tracking; licensed footage is not automatically editorially suitable.
+- No provider or individual asset is pre-approved by this policy. Each exact asset and current terms must be checked before use.
