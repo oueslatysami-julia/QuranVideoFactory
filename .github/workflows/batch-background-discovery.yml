@@ -42,7 +42,7 @@ jobs:
 
       - name: Search Commons and build review board
         env:
-          MAX_SOURCE_BYTES: ${{ inputs.max_source_mb && fromJSON(inputs.max_source_mb) * 1024 * 1024 || 83886080 }}
+          MAX_SOURCE_MB: ${{ inputs.max_source_mb || '80' }}
           MAX_CANDIDATES: ${{ inputs.max_candidates || '40' }}
           MAX_PER_QUERY: "25"
         run: python scripts/discover_commons_batch.py
