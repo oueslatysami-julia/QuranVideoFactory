@@ -307,3 +307,11 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - GitHub's current Releases documentation states up to 1,000 assets per release, each under 2 GiB, with no specified total release-size or bandwidth quota. This is useful for a zero-cost experiment, not a promise of unlimited service or guaranteed permanence. Official documentation: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases.
 - The new intake workflow has not yet been verified end-to-end. Do not claim permanent storage is working until a successful workflow run confirms release creation, asset upload, and download.
 - The background shortlist now includes candidates 35–37 (waterfall, desert range, sunset cloud time-lapse); all remain research-only.
+
+
+## Persistent background quarantine storage — verified 2026-12-23
+
+- Verified successful end-to-end run [51200178157](https://github.com/oueslatysami-julia/QuranVideoFactory/actions/runs/51200178157) on commit `96fd8b186749ca63ca31cc7b98376f7542f91afd`. Every workflow step passed, including download, complete media decode, FFprobe, SHA-256, contact-sheet generation, draft-release creation, original/evidence upload, and release asset confirmation.
+- Draft release `qvf-background-inbox` now contains candidate 036 original video and four evidence files. This proves the persistent quarantine route works for one actual Commons source; it does not prove unlimited storage or production-grade backup guarantees.
+- Downloaded the one-day review artifact and inspected its contact sheet. Candidate 036 is a 49.672-second 1920×1080 VP9/Opus desert/mountain clip. Three samples show the landscape; one sample is an end/title slate. A 9:16 crop and complete editorial review remain outstanding. Candidate remains pending, not approved, and catalogue remains unchanged.
+- Temporary review artifact ID `17606914095` expires 2026-12-23T23:42:07Z; the original and evidence were also uploaded to the draft release, which is the persistent quarantine copy.
