@@ -21,9 +21,9 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       RELEASE_TAG: qvf-background-inbox
-      ASSET_ID: candidate-029-bigora-waterfall
-      SOURCE_URL: https://upload.wikimedia.org/wikipedia/commons/c/c1/Bigora_waterfall.webm
-      SOURCE_PAGE: https://commons.wikimedia.org/wiki/File:Bigora_waterfall.webm
+      ASSET_ID: candidate-038-flight-over-clouds
+      SOURCE_URL: https://upload.wikimedia.org/wikipedia/commons/2/2d/Flight_over_clouds.webm
+      SOURCE_PAGE: https://commons.wikimedia.org/wiki/File:Flight_over_clouds.webm
     steps:
       - name: Install media inspection tools
         run: |
