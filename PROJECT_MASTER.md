@@ -315,3 +315,11 @@ See `docs/ARABIC_QURAN_TYPOGRAPHY.md`. The current first-choice candidate for Qu
 - Draft release `qvf-background-inbox` now contains candidate 036 original video and four evidence files. This proves the persistent quarantine route works for one actual Commons source; it does not prove unlimited storage or production-grade backup guarantees.
 - Downloaded the one-day review artifact and inspected its contact sheet. Candidate 036 is a 49.672-second 1920×1080 VP9/Opus desert/mountain clip. Three samples show the landscape; one sample is an end/title slate. A 9:16 crop and complete editorial review remain outstanding. Candidate remains pending, not approved, and catalogue remains unchanged.
 - Temporary review artifact ID `17606914095` expires 2026-12-23T23:42:07Z; the original and evidence were also uploaded to the draft release, which is the persistent quarantine copy.
+
+
+## Candidate 029 intake milestone — 2026-12-23
+
+- Candidate 029 Bigora waterfall was downloaded, fully decoded, probed, hashed, previewed, and uploaded with review evidence to the draft release `qvf-background-inbox`.
+- Successful intake run: [51368869118](https://github.com/oueslatysami-julia/QuranVideoFactory/actions/runs/51368869118). Quality run for the same commit: [51368869275](https://github.com/oueslatysami-julia/QuranVideoFactory/actions/runs/51368869275), completed successfully.
+- Visual review found a visible flag above the waterfall and horizontal framing; candidate remains pending and is not in the production catalogue.
+- The draft release now contains two actual source videos (candidate 029 waterfall and candidate 036 desert) plus review evidence. This is a verified quarantine-storage path, not an approved library or a guarantee of unlimited GitHub storage.
