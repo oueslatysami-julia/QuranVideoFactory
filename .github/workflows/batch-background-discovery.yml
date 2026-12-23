@@ -1,0 +1,59 @@
+name: Batch discover cinematic background candidates
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_source_mb:
+        description: "Maximum original source size to consider (MB)"
+        required: true
+        default: "80"
+        type: string
+      max_candidates:
+        description: "Maximum candidates in the review board"
+        required: true
+        default: "40"
+        type: string
+  schedule:
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qvf-batch-background-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Discover and rank one batch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install preview dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Search Commons and build review board
+        env:
+          MAX_SOURCE_BYTES: ${{ inputs.max_source_mb && fromJSON(inputs.max_source_mb) * 1024 * 1024 || 83886080 }}
+          MAX_CANDIDATES: ${{ inputs.max_candidates || '40' }}
+          MAX_PER_QUERY: "25"
+        run: python scripts/discover_commons_batch.py
+
+      - name: Upload compact review board only
+        uses: actions/upload-artifact@v4
+        with:
+          name: qvf-background-batch-review
+          path: |
+            batch-review/candidates.json
+            batch-review/candidates.csv
+            batch-review/batch-contact-sheet.jpg
+          retention-days: 7
+          if-no-files-found: error
