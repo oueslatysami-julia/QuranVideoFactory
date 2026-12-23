@@ -2,17 +2,6 @@ name: Batch discover cinematic background candidates
 
 on:
   workflow_dispatch:
-    inputs:
-      max_source_mb:
-        description: "Maximum original source size to consider (MB)"
-        required: true
-        default: "80"
-        type: string
-      max_candidates:
-        description: "Maximum candidates in the review board"
-        required: true
-        default: "40"
-        type: string
   schedule:
     - cron: "23 5 * * 1"
 
@@ -42,8 +31,8 @@ jobs:
 
       - name: Search Commons and build review board
         env:
-          MAX_SOURCE_MB: ${{ inputs.max_source_mb || '80' }}
-          MAX_CANDIDATES: ${{ inputs.max_candidates || '40' }}
+          MAX_SOURCE_MB: "80"
+          MAX_CANDIDATES: "40"
           MAX_PER_QUERY: "25"
         run: python scripts/discover_commons_batch.py
 
