@@ -119,3 +119,10 @@ GitHub Releases are a storage option within the zero-cash constraint, but the pr
 - Candidate 036 (Nopah Range & Mojave Desert; CC0 1.0 as reported by Commons) is now stored in the draft release `qvf-background-inbox` with its original WebM (19,489,801 bytes), contact sheet, technical JSON, review record, and SHA-256 file. This demonstrates a working persistent quarantine store; it is not a production-approved asset library and availability/quotas remain subject to GitHub policy.
 - The review contact sheet was retrieved and visually inspected. Three sampled frames show a broad, muted desert/mountain landscape under overcast sky; the fourth is an end/title slate. The source is 1920×1080, VP9/Opus, approximately 49.672 seconds at 29.97 fps. It is horizontal, so a 9:16 center crop and full-motion editorial review are still required. The title slate would need trimming if used.
 - Candidate 036 remains `PENDING_REVIEW_NOT_APPROVED`. It has not been added to `assets/backgrounds/catalogue.json` and must not be used in production until vertical crop, visual quality, source/licence evidence, and rights checks are signed off.
+
+
+## Candidate 029 — downloaded and inspected
+
+The Bigora waterfall source has now passed automated download and complete FFmpeg decode. Original and evidence are stored in the draft release quarantine. Actual metadata: 1920×1080, 30 fps, 14.533 s, VP9/Opus, 74,486,440 bytes. SHA-256: `032d3f186ed758c09a62998cff39fd875bdcc98f594f25cb67156f20e86fee83`.
+
+Visual contact sheet review: green wooded waterfall, but a visible flag above the falls is distracting; horizontal crop suitability remains untested. Keep pending, not approved. Replace/mute source audio in any future production use. The production catalogue remains empty.
