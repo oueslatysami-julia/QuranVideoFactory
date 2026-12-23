@@ -212,3 +212,12 @@ Page evidence:
 - Candidate 37 file page reports 3840×2160, 20 seconds, 15.74 MB, author John Fowler (away), and CC BY 2.0. Its description notes helicopters crossing at the beginning: https://commons.wikimedia.org/wiki/File:Second_Glow_%28video%29.webm
 
 All three remain research-only. In particular, CC0 does not solve the technical quality problem of low-resolution source footage, and CC BY still requires correct attribution. No file has been downloaded, watched end-to-end, or approved by this shortlist update.
+
+
+### Candidate 029 — actual download and visual review (2026-12-23)
+
+- Downloaded the original file from the Commons upload URL and stored it in the private draft release `qvf-background-inbox` as `candidate-029-bigora-waterfall.webm` (74,486,440 bytes).
+- Automated full decode succeeded. FFprobe: VP9 video, 1920×1080, 30 fps; Opus audio; duration 14.533 seconds. SHA-256: `032d3f186ed758c09a62998cff39fd875bdcc98f594f25cb67156f20e86fee83`.
+- Four-frame contact sheet was visually inspected. It shows a broad waterfall in a green wooded setting, but a visible flag above the waterfall is a distracting composition element. The shot is horizontal and will need a 9:16 crop test; framing may lose context. Consider this candidate secondary/research-only, not a preferred hero background.
+- Commons page reports CC0 1.0; source and licence history still need a final record review. The file's audio stream should not be assumed usable; the production render should replace/mute source audio.
+- Status remains `PENDING_REVIEW_NOT_APPROVED`. It is stored in the draft quarantine release but not in the production catalogue.
