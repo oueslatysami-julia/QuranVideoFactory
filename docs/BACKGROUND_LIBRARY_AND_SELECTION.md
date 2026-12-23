@@ -111,3 +111,11 @@ The workflow uses the repository-scoped automatic GITHUB_TOKEN with only content
 Not yet proven: the release-intake workflow has been committed but has not yet completed an end-to-end run. Until its first run confirms release creation, asset upload, and subsequent download, do not claim the media library is persistent or operational. The candidate remains pending rights and editorial review even if upload succeeds. A later approval process must publish only assets that have passed full playback, crop, rights, and human review.
 
 GitHub Releases are a storage option within the zero-cash constraint, but the project should retain a portable manifest and local backup/export procedure. Do not store source media in Git history.
+
+
+## Persistent quarantine-storage proof — 2026-12-23
+
+- The automated Commons intake workflow completed successfully on run [51200178157](https://github.com/oueslatysami-julia/QuranVideoFactory/actions/runs/51200178157), commit `96fd8b186749ca63ca31cc7b98376f7542f91afd`. Download, complete FFmpeg decode, FFprobe inspection, SHA-256, contact-sheet generation, draft-release creation, upload, and release-asset confirmation all passed.
+- Candidate 036 (Nopah Range & Mojave Desert; CC0 1.0 as reported by Commons) is now stored in the draft release `qvf-background-inbox` with its original WebM (19,489,801 bytes), contact sheet, technical JSON, review record, and SHA-256 file. This demonstrates a working persistent quarantine store; it is not a production-approved asset library and availability/quotas remain subject to GitHub policy.
+- The review contact sheet was retrieved and visually inspected. Three sampled frames show a broad, muted desert/mountain landscape under overcast sky; the fourth is an end/title slate. The source is 1920×1080, VP9/Opus, approximately 49.672 seconds at 29.97 fps. It is horizontal, so a 9:16 center crop and full-motion editorial review are still required. The title slate would need trimming if used.
+- Candidate 036 remains `PENDING_REVIEW_NOT_APPROVED`. It has not been added to `assets/backgrounds/catalogue.json` and must not be used in production until vertical crop, visual quality, source/licence evidence, and rights checks are signed off.
