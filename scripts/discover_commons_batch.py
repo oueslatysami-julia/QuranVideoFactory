@@ -30,7 +30,7 @@ ALLOWED_LICENSES = {
     "CC0 1.0", "CC BY 1.0", "CC BY 2.0", "CC BY 2.5",
     "CC BY 3.0", "CC BY 4.0", "Public domain",
 }
-MAX_BYTES = int(os.getenv("MAX_SOURCE_BYTES", str(80 * 1024 * 1024)))
+MAX_BYTES = int(float(os.getenv("MAX_SOURCE_MB", "80")) * 1024 * 1024)
 MAX_PER_QUERY = int(os.getenv("MAX_PER_QUERY", "25"))
 MAX_CANDIDATES = int(os.getenv("MAX_CANDIDATES", "40"))
 MIN_DURATION = 10.0
