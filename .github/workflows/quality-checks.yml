@@ -43,6 +43,9 @@ jobs:
       - name: Verify FFmpeg
         run: ffmpeg -version
 
+      - name: Compile Python sources and batch discovery script
+        run: python -m compileall -q src scripts
+
       - name: Run automated tests
         run: pytest
 
