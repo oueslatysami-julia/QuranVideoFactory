@@ -21,9 +21,9 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       RELEASE_TAG: qvf-background-inbox
-      ASSET_ID: candidate-038-flight-over-clouds
-      SOURCE_URL: https://upload.wikimedia.org/wikipedia/commons/2/2d/Flight_over_clouds.webm
-      SOURCE_PAGE: https://commons.wikimedia.org/wiki/File:Flight_over_clouds.webm
+      ASSET_ID: candidate-039-thomas-bresson-forest
+      SOURCE_URL: https://upload.wikimedia.org/wikipedia/commons/8/86/Thomas_Bresson_-_for%C3%AAt2.webm
+      SOURCE_PAGE: https://commons.wikimedia.org/wiki/File:Thomas_Bresson_-_for%C3%AAt2.webm
     steps:
       - name: Install media inspection tools
         run: |
