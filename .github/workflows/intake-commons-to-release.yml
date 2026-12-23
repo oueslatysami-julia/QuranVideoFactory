@@ -76,7 +76,7 @@ jobs:
       - name: Preserve preview temporarily for visual inspection
         uses: actions/upload-artifact@v4
         with:
-          name: qvf-background-review-candidate-036
+          name: qvf-background-review-${{ env.ASSET_ID }}
           path: |
             intake/${{ env.ASSET_ID }}-contact-sheet.jpg
             intake/${{ env.ASSET_ID }}-technical.json
