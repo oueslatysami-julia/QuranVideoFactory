@@ -21,9 +21,9 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       RELEASE_TAG: qvf-background-inbox
-      ASSET_ID: candidate-036-nopah-desert
-      SOURCE_URL: https://upload.wikimedia.org/wikipedia/commons/c/c5/Nopah_Range_%26_Mojave_Desert.webm
-      SOURCE_PAGE: https://commons.wikimedia.org/wiki/File:Nopah_Range_%26_Mojave_Desert.webm
+      ASSET_ID: candidate-029-bigora-waterfall
+      SOURCE_URL: https://upload.wikimedia.org/wikipedia/commons/c/c1/Bigora_waterfall.webm
+      SOURCE_PAGE: https://commons.wikimedia.org/wiki/File:Bigora_waterfall.webm
     steps:
       - name: Install media inspection tools
         run: |
@@ -48,10 +48,21 @@ jobs:
           # Decode the entire source; metadata parsing alone cannot detect truncated/corrupt media.
           ffmpeg -hide_banner -v error -xerror -i "intake/$ASSET_ID.webm" -f null -
           mkdir -p intake/frames
-          for point in 5 15 25 35; do
+          # Sample four points inside the clip (not fixed timestamps), so short clips work
+          # and the final title/credit slate is less likely to dominate the contact sheet.
+          mapfile -t sample_points < <(python - "$duration" <<'PY'
+          import sys
+          duration = float(sys.argv[1])
+          for fraction in (0.10, 0.30, 0.55, 0.75):
+              print(f"{max(0.05, duration * fraction):.3f}")
+          PY
+          )
+          index=0
+          for point in "${sample_points[@]}"; do
+            index=$((index + 1))
             ffmpeg -hide_banner -loglevel error -ss "$point" -i "intake/$ASSET_ID.webm" \
               -frames:v 1 -vf "scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2" \
-              "intake/frames/frame-$point.jpg"
+              "intake/frames/frame-$index.jpg"
           done
           ffmpeg -hide_banner -loglevel error -pattern_type glob -i 'intake/frames/*.jpg' \
             -filter_complex "tile=2x2" -frames:v 1 "intake/$ASSET_ID-contact-sheet.jpg"
